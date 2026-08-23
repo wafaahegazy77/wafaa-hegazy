@@ -5,21 +5,11 @@
     display: flex;
     align-items: center;
 
-    padding: 20px 0 70px 0;
+    padding: 30px 0 70px 0;
 
     color: #fff;
     overflow: hidden;
 
-
-    // ==================================================
-    // Content
-    // ==================================================
-
-    &-content {
-        width: 100%;
-        max-width: 1050px;
-        padding: 40px 0;
-    }
 
 
 
@@ -40,17 +30,13 @@
 
         white-space: pre-line;
 
-        &-highlight {
-            background: linear-gradient(
-                135deg,
-                #2547c2 0%,
-                #4169E1 45%,
-                #A1E8C9 100%
-
-            );
-            background-clip: text;
-            color: transparent;
+        span {
+            display: block;
+            &:last-child {
+                display: unset;
+            }
         }
+       
     }
 
 
@@ -59,7 +45,6 @@
     // ==================================================
 
     &-description {
-        max-width: 820px;
 
         margin-top: 48px;
 
@@ -92,214 +77,51 @@
     }
 
 
-    &-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
+}
 
-        min-height: 52px;
 
-        padding: 0 24px;
+@media screen and (max-width: 991px) {
+    .portfolio-hero {
+        min-height: unset;
+    }
+    .portfolio-hero-title {
+        margin-top: 15px;
+        font-size: 40px !important;
+        line-height: 1.2;
+        span {
+            display: block;
+            // margin-inline-start: 10px;
+            &:last-child {
+                margin-inline-start: 0;
+                display: unset !important;
+            }
+        }
+    }
 
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 100px;
+    .portfolio-hero-content {
+        margin-top: 45px;
+    }
 
+    a.butn.gradient_butn.hvr-txt-trans.px-5 {
         font-size: 14px;
-        font-weight: 500;
-
-        text-decoration: none;
-
-        transition:
-            background-color 0.3s ease,
-            border-color 0.3s ease,
-            color 0.3s ease,
-            transform 0.3s ease;
-
-        i {
-            font-size: 13px;
-
-            transition: transform 0.3s ease;
-        }
-
-        &:hover {
-            transform: translateY(-3px);
-
-            i {
-                transform: translate(2px, -2px);
-            }
-        }
-
-
-        // ---------------- Primary ----------------
-
-        &-primary {
-            color: #111;
-            background-color: #fff;
-            border-color: #fff;
-
-            &:hover {
-                color: #111;
-                background-color: rgba(255, 255, 255, 0.88);
-                border-color: rgba(255, 255, 255, 0.88);
-            }
-        }
-
-
-        // ---------------- Secondary ----------------
-
-        &-secondary {
-            color: #fff;
-            background-color: rgba(255, 255, 255, 0.04);
-
-            &:hover {
-                color: #fff;
-                background-color: rgba(255, 255, 255, 0.1);
-                border-color: rgba(255, 255, 255, 0.32);
-            }
-        }
+        padding-inline: 20px !important;
+    }
+    a.butn.white_border_butn.hvr-icon-slide-out-in.px-5 {
+        font-size: 14px;
     }
 }
 
 
-// ==================================================
-// Large Desktop
-// ==================================================
+html[dir="rtl"]{
 
-@media (max-width: 1399.98px) {
-
-    .portfolio-hero {
-
-        &-content {
-            max-width: 950px;
-        }
-
-        &-title {
-            font-size: clamp(54px, 6vw, 90px);
-        }
+    .portfolio-hero-title {
+        letter-spacing:unset; 
+        font-size: clamp(56px, 5.5vw, 100px);
+        line-height: 1.2;
     }
-}
 
-
-// ==================================================
-// Tablet / Laptop
-// ==================================================
-
-@media (max-width: 1199.98px) {
-
-    .portfolio-hero {
-
-        padding: 110px 0;
-
-        &-content {
-            max-width: 900px;
-        }
-
-        &-title {
-            font-size: clamp(52px, 6.5vw, 80px);
-        }
-
-        &-description {
-            max-width: 760px;
-        }
+    .fa-arrow-right{
+        transform: rotateY(180deg);
     }
-}
 
-
-// ==================================================
-// Tablet
-// ==================================================
-
-@media (max-width: 991.98px) {
-
-    .portfolio-hero {
-        min-height: auto;
-
-        padding: 100px 0 80px;
-
-        &-content {
-            max-width: 100%;
-        }
-
-        &-title {
-            font-size: clamp(50px, 8vw, 72px);
-        }
-
-        &-description {
-            max-width: 720px;
-
-            margin-top: 38px;
-        }
-
-        &-actions {
-            margin-top: 36px;
-        }
-    }
-}
-
-
-// ==================================================
-// Mobile
-// ==================================================
-
-@media (max-width: 575.98px) {
-
-    .portfolio-hero {
-        padding: 80px 0 60px;
-
-        &-content {
-            padding: 20px 0;
-        }
-
-
-        // ---------------- Intro ----------------
-
-        &-intro {
-            margin-bottom: 22px;
-
-            font-size: 11px;
-            letter-spacing: 0.16em;
-
-            &::before {
-                width: 24px;
-
-                margin-right: 10px;
-            }
-        }
-
-
-        // ---------------- Title ----------------
-
-        &-title {
-            font-size: clamp(42px, 12vw, 58px);
-            line-height: 1;
-            letter-spacing: -0.035em;
-        }
-
-
-        // ---------------- Description ----------------
-
-        &-description {
-            margin-top: 30px;
-
-            p {
-                font-size: 15px;
-                line-height: 1.7;
-            }
-        }
-
-
-        // ---------------- Actions ----------------
-
-        &-actions {
-            align-items: stretch;
-            flex-direction: column;
-
-            margin-top: 30px;
-        }
-
-        &-btn {
-            width: 100%;
-        }
-    }
 }

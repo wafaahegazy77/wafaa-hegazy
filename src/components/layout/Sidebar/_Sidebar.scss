@@ -71,7 +71,7 @@
 
     &-role {
         color: rgba(255, 255, 255, 0.72);
-        font-size: 20px;
+        font-size: 18px;
         font-weight: 400;
         line-height: 1.4;
         margin-bottom: 20px;
@@ -230,5 +230,16 @@
         &:hover {
             color: #fff;
         }
+    }
+}
+
+
+@media screen and (max-width: 991px) {
+    .portfolio-sidebar-card {
+        height: auto;
+        margin-bottom: 45px;
+    }
+    .portfolio-sidebar-name {
+        font-size: 40px !important;
     }
 }

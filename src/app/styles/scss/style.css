@@ -2993,6 +2993,9 @@ input:focus {
   .order_md_1 {
     order: -1;
   }
+  .main {
+    padding-inline-start: 0vw;
+  }
 }
 html[dir=rtl] {
   @import "bootstrap/dist/css/bootstrap.rtl.min.css";

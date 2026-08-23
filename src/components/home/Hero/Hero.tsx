@@ -16,23 +16,17 @@ const Hero = async () => {
             <div className="portfolio-hero-content">
 
                 <div className="sec_head ">
+
                     <span className="badge">
                         {t("intro")}
                     </span>
+
                     <h1 className="portfolio-hero-title">
-                        {data.hero.title.split("\n").map((line, index) => (
-                            <span
-                                key={index}
-                                className={
-                                    line === "Digital Innovation"
-                                        ? "portfolio-hero-title-highlight"
-                                        : ""
-                                }
-                            >
-                                {line}
-                                {index < data.hero.title.split("\n").length - 1 && <br />}
-                            </span>
-                        ))}
+                        <span>{data.hero.title.line1} </span>
+                        <span>{data.hero.title.line2} </span>
+                        <span className="txt_gradient">
+                            {data.hero.title.highlight}
+                        </span>
                     </h1>
                 </div>
 

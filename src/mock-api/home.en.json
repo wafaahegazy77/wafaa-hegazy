@@ -1,8 +1,8 @@
 {
     "sidebar": {
         "name": "Wafaa Hegazy",
-        "role": "Front-End Developer &\nDigital Specialist",
-        "image": "/images/profile_picture.jpeg",
+        "role": "Front-End Developer",
+        "image": "/images/profile_picture0.jpeg",
         "location": "El-Mahalla El-Kubra, Egypt",
         "email": "wafahegazy7720@gmail.com",
         "phone": "+20 1111 903 007",
@@ -31,7 +31,11 @@
         ]
     },
     "hero": {
-        "title": "Helping Businesses\nGrow Through\nDigital Innovation",
+        "title": {
+            "line1": "Helping Businesses",
+            "line2": "Grow Through",
+            "highlight": "Digital Innovation"
+        },
         "description": "Front-End development is at the core of my work, focused on transforming ideas and designs into refined, responsive, and interactive digital experiences."
     },
     "about": {

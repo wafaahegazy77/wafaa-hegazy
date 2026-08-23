@@ -21,3 +21,14 @@
         }
     }
 }
+
+@media screen and (max-width: 991px) {
+
+    .portfolio-about {
+        padding: 40px 0;
+    }
+
+    .portfolio-about .portfolio-about-description p {
+        font-size: 15px;
+    }
+}
