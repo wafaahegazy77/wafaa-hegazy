@@ -146,14 +146,16 @@
 
     .portfolio-navbar {
         top: unset;
-        bottom: 0;
-        right: 0;
-        left: 0;
-        margin: 0 10px;
+        bottom: 20px;
+        right: unset;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        padding: 0;
     }
     .portfolio-navbar-inner {
         flex-direction: row;
-        width: 100%;
+        width: fit-content;
         gap: 5px;
         background: rgba(7, 7, 7, 0.5);
         backdrop-filter: blur(10px);

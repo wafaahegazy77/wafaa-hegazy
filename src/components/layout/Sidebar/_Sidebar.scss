@@ -235,9 +235,11 @@
 
 
 @media screen and (max-width: 991px) {
+    .portfolio-sidebar {
+        height: auto
+    }
     .portfolio-sidebar-card {
         height: auto;
-        margin-bottom: 45px;
     }
     .portfolio-sidebar-name {
         font-size: 40px !important;
