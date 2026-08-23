@@ -1,0 +1,96 @@
+import { getLocale, getTranslations } from "next-intl/server";
+
+import { getHomeData } from "@/lib/api/home";
+import { Link } from "@/i18n/routing";
+
+import "./_Hero.scss";
+
+const Hero = async () => {
+    const locale = await getLocale();
+    const t = await getTranslations("hero");
+    const data = await getHomeData(locale);
+
+    return (
+        <section id="home" className="portfolio-hero">
+
+            <div className="portfolio-hero-content">
+
+                <div className="sec_head ">
+                    <span className="badge">
+                        {t("intro")}
+                    </span>
+                    <h1 className="portfolio-hero-title">
+                        {data.hero.title.split("\n").map((line, index) => (
+                            <span
+                                key={index}
+                                className={
+                                    line === "Digital Innovation"
+                                        ? "portfolio-hero-title-highlight"
+                                        : ""
+                                }
+                            >
+                                {line}
+                                {index < data.hero.title.split("\n").length - 1 && <br />}
+                            </span>
+                        ))}
+                    </h1>
+                </div>
+
+
+
+
+                {/* Description */}
+                <div className="portfolio-hero-description">
+
+                    <p>
+                        {data.hero.description}
+                    </p>
+
+
+                </div>
+
+                {/* Actions */}
+                <div className="portfolio-hero-actions">
+
+                    <Link
+                        className="butn gradient_butn hvr-txt-trans px-5"
+                        href="#projects"
+                    >
+                        <div
+                            className="txt"
+                            data-text={t("exploreWork")}
+                        >
+                            <span>{t("exploreWork")}</span>
+                        </div>
+                    </Link>
+
+                    <a
+                        className="butn white_border_butn hvr-icon-slide-out-in px-5"
+                        href="/files/Wafaa_Hegazy_Resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <div className="txt" >
+                            <span>{t("downloadCv")}</span>
+                        </div>
+
+                        {/* Current icon */}
+                        <span className="hvr-icon hvr-icon-current">
+                            <i className="fa-regular fa-download"></i>
+                        </span>
+
+                        {/* Next icon */}
+                        <span className="hvr-icon hvr-icon-next">
+                            <i className="fa-regular fa-arrow-right"></i>
+                        </span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+    );
+};
+
+export default Hero;

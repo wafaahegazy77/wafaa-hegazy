@@ -1,0 +1,183 @@
+.portfolio-navbar {
+    position: fixed;
+    top: 20%;
+    inset-inline-end: 50px;
+    z-index: 100;
+
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 30px 0;
+
+    // ---------------- Navbar Inner ----------------
+
+    &-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+
+        width: 64px;
+        padding: 10px;
+
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+
+        background: rgba(255, 255, 255, 0.04);
+
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+    }
+
+    // ---------------- Navbar Link ----------------
+
+    &-link {
+        position: relative;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 44px;
+        height: 44px;
+
+        padding: 0;
+
+        border: 0;
+        border-radius: 12px;
+
+        background: transparent;
+
+        color: rgba(255, 255, 255, 0.55);
+
+        font-size: 17px;
+
+        text-decoration: none;
+
+        cursor: pointer;
+
+        transition:
+            color 0.3s ease,
+            background-color 0.3s ease,
+            transform 0.3s ease;
+
+        i {
+            line-height: 1;
+        }
+
+        // ---------------- Hover ----------------
+
+        &:hover {
+            color: #fff !important;
+
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        // ---------------- Active ----------------
+
+        &.active {
+            color: #fff;
+
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        // ---------------- Tooltip ----------------
+
+        &::after {
+            content: attr(data-tooltip);
+
+            position: absolute;
+
+            inset-inline-end: calc(100% + 12px);
+            top: 50%;
+
+            display: flex;
+            align-items: center;
+
+            z-index: 10;
+
+            padding: 5px 12px 10px ;
+
+            border-radius: 7px;
+
+            background: #fff;
+            color: #111;
+
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1;
+
+            white-space: nowrap;
+
+            opacity: 0;
+            visibility: hidden;
+
+            pointer-events: none;
+
+            transform: translateY(-50%) translateX(6px);
+
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        &:hover::after {
+            opacity: 1;
+            visibility: visible;
+
+            transform: translateY(-50%) translateX(0);
+        }
+    }
+
+    // ---------------- Language ----------------
+
+    &-language {
+        font-family: inherit;
+    }
+}
+
+
+// ==================================================
+// Responsive
+// ==================================================
+
+@media (max-width: 991.98px) {
+
+    .portfolio-navbar {
+        position: relative;
+
+        top: auto;
+
+        justify-content: center;
+
+        padding: 20px 0;
+
+        &-inner {
+            flex-direction: row;
+
+            width: auto;
+
+            padding: 8px 10px;
+        }
+
+        &-link {
+
+            &:hover {
+                transform: translateY(-3px);
+            }
+
+            &::after {
+                right: auto;
+                left: 50%;
+                top: calc(100% + 10px);
+
+                transform: translateX(-50%) translateY(-4px);
+            }
+
+            &:hover::after {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "sidebar": {
+        "role": "Front-End Developer",
+        "birthDate": "July 7, 2000",
+        "location": "El-Mahalla El-Kubra, Egypt",
+        "email": "wafahegazy7720@gmail.com",
+        "phone": "+(20) 1111 903 007"
+    },
+    "navbar": {
+        "home": "Home",
+        "about": "About",
+        "experience": "Experience",
+        "skills": "Skills",
+        "projects": "Projects",
+        "contact": "Contact",
+        "language": "Change Language"
+    },
+    "hero": {
+        "intro": "HELLO, I'M HERE FOR",
+        "exploreWork": "Explore My Work",
+        "downloadCv": "Download CV"
+    },
+    "about": {
+        "intro": "ABOUT",
+        "titleFirst": "My Journey &",
+        "titleHighlight": "Vision"
+    }
+
+}

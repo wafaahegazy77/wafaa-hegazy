@@ -1,0 +1,44 @@
+{
+    "sidebar": {
+        "name": "Wafaa Hegazy",
+        "role": "Front-End Developer &\nDigital Specialist",
+        "image": "/images/profile_picture.jpeg",
+        "location": "El-Mahalla El-Kubra, Egypt",
+        "email": "wafahegazy7720@gmail.com",
+        "phone": "+20 1111 903 007",
+        "birthDate": "July 7, 2000",
+        "socialLinks": [
+            {
+                "name": "LinkedIn",
+                "url": "https://www.linkedin.com/in/wafaa-hegazy-7121a21aa/",
+                "icon": "fa-brands fa-linkedin-in"
+            },
+            {
+                "name": "GitHub",
+                "url": "https://github.com/wafaahegazy77",
+                "icon": "fa-brands fa-github"
+            },
+            {
+                "name": "Behance",
+                "url": "https://www.behance.net/wafaahegazy",
+                "icon": "fa-brands fa-behance"
+            },
+            {
+                "name": "Telegram",
+                "url": "https://t.me/WafaaHegazy77",
+                "icon": "fa-brands fa-telegram"
+            }
+        ]
+    },
+    "hero": {
+        "title": "Helping Businesses\nGrow Through\nDigital Innovation",
+        "description": "Front-End development is at the core of my work, focused on transforming ideas and designs into refined, responsive, and interactive digital experiences."
+    },
+    "about": {
+        "description": "Front-End development is at the core of my work, where I transform ideas and designs into refined, responsive, and engaging digital experiences. I also explore graphic design, UI/UX, visual content, and digital media, bringing a creative perspective to every project I take on. Teaching allows me to share knowledge, simplify complex ideas, and help others grow. I’m always driven by curiosity and a willingness to explore new challenges, embrace different experiences, and keep evolving through everything I create."
+    }
+
+
+    
+}
+

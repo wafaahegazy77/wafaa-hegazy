@@ -1,0 +1,42 @@
+{
+    "sidebar": {
+        "name": "وفاء حجازي",
+        "role": "مطورة Front-End وأخصائية\nرقمية",
+        "image": "/images/profile_picture.jpeg",
+        "location": "المحلة الكبرى، مصر",
+        "email": "wafahegazy7720@gmail.com",
+        "phone": "+20 1111 903 007",
+        "birthDate": "7 يوليو، 2000",
+        "socialLinks": [
+            {
+                "name": "LinkedIn",
+                "url": "https://www.linkedin.com/in/wafaa-hegazy-7121a21aa/",
+                "icon": "fa-brands fa-linkedin-in"
+            },
+            {
+                "name": "GitHub",
+                "url": "https://github.com/wafaahegazy77",
+                "icon": "fa-brands fa-github"
+            },
+            {
+                "name": "Behance",
+                "url": "https://www.behance.net/wafaahegazy",
+                "icon": "fa-brands fa-behance"
+            },
+            {
+                "name": "Telegram",
+                "url": "https://t.me/WafaaHegazy77",
+                "icon": "fa-brands fa-telegram"
+            }
+        ]
+    },
+    "hero": {
+        "title": "مساعدة الشركات على\nالنمو من خلال\nالابتكار الرقمي",
+        "description": "يأتي تطوير الواجهات الأمامية في صميم عملي، حيث أركز على تحويل الأفكار والتصميمات إلى تجارب رقمية متطورة ومتجاوبة وتفاعلية."
+    },
+    "about": {
+        "description": "تطوير الواجهات الأمامية هو جوهر عملي، حيث أحوّل الأفكار والتصميمات إلى تجارب رقمية متقنة ومتجاوبة وتفاعلية. وبجانب التطوير، أعمل في مجالات التصميم الجرافيكي وUI/UX والمحتوى البصري والإعلام الرقمي، مما يمنحني منظورًا إبداعيًا وتقنيًا في كل مشروع أعمل عليه. كما يمثل التدريس جانبًا مهمًا من رحلتي، أشارك من خلاله المعرفة وأبسط المفاهيم وأساعد الآخرين على تطوير مهاراتهم. وأحب دائمًا خوض تحديات وتجارب جديدة ومختلفة تدفعني للتعلم والإبداع والتطور المستمر."
+    }
+
+    
+}

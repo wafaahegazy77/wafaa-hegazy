@@ -1,0 +1,29 @@
+{
+    "sidebar": {
+        "role": "مطورة Front-End",
+        "birthDate": "7 يوليو، 2000",
+        "location": "المحلة الكبرى، مصر",
+        "email": "wafahegazy7720@gmail.com",
+        "phone": "+(20) 1111 903 007"
+    },
+    "navbar": {
+        "home": "الرئيسية",
+        "about": "نبذة عني",
+        "experience": "الخبرات",
+        "skills": "المهارات",
+        "projects": "المشاريع",
+        "contact": "تواصل معي",
+        "language": "تغيير اللغة"
+    },
+    "hero": {
+        "intro": "مرحبًا، انا هنا لـ ",
+        "exploreWork": "استكشف أعمالي",
+        "downloadCv": "تحميل السيرة الذاتية"
+    },
+    "about": {
+        "intro": "نبذة عني",
+        "titleFirst": "رحلتي و",
+        "titleHighlight": "رؤيتي"
+    }
+
+}

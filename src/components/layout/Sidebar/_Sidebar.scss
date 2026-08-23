@@ -1,0 +1,234 @@
+.portfolio-sidebar {
+    position: sticky;
+    top: 30px;
+    left: 30px;
+    margin-top: 30px;
+    width: 100%;
+    height: calc(100vh - 60px);
+    z-index: 1000;
+    padding: 0;
+    pointer-events: none;
+
+    &-card {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 38px;
+        background: rgba(12, 12, 12, 0.82);
+        backdrop-filter: blur(18px);
+        box-shadow:
+            0 20px 60px rgba(0, 0, 0, 0.35);
+        overflow: hidden;
+        pointer-events: auto;
+    }
+
+    // ---------------- Image ----------------
+
+    &-image {
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        width: 100%;
+        height: 230px;
+
+        overflow: hidden;
+
+        border-radius: 38px;
+
+        img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.6s ease;
+        }
+
+        &:hover {
+            img {
+                transform: scale(1.03);
+            }
+        }
+    }
+
+    // ---------------- Content ----------------
+
+    &-content {
+        padding-top: 32px;
+    }
+
+    &-name {
+        margin: 0;
+
+        // color: #fff;
+
+        font-size: 38px;
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+    }
+
+    &-role {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.4;
+        margin-bottom: 20px;
+        background-color: #101010;
+        border-radius: 25px;
+        padding: 7px 25px 15px 25px ;
+        margin-top: 25px !important;
+        display: block;
+        width: fit-content;
+        margin-inline: auto;
+        
+    }
+
+    &-info {
+        &-item {
+            margin-bottom: 5px;
+            color: #ddd;
+            a {
+                color: #ddd ;
+                &:hover {
+                    color: #fff !important;
+                }
+            }
+            i {
+                margin-inline-end: 10px;
+            }
+        }
+    }
+
+    // ---------------- Social ----------------
+
+    &-socials {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        margin-top: 30px;
+    }
+
+    .portfolio-social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 50px;
+        height: 50px;
+
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 15px;
+
+        color: #fff;
+
+        font-size: 15px;
+
+        text-decoration: none;
+
+        transition:
+            background-color 0.3s ease,
+            border-color 0.3s ease,
+            transform 0.3s ease;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+
+            border-color: rgba(255, 255, 255, 0.4);
+
+            transform: translateY(-3px);
+            color: #fff !important;
+        }
+    }
+
+    // ---------------- Email ----------------
+
+    &-email {
+        display: inline-block;
+
+        margin-top: 66px;
+
+        padding-bottom: 8px;
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+
+        color: rgba(255, 255, 255, 0.72);
+
+        font-size: 22px;
+        line-height: 1.2;
+
+        text-decoration: none;
+
+        transition:
+            color 0.3s ease,
+            border-color 0.3s ease;
+
+        &:hover {
+            color: #fff;
+
+            border-color: #fff;
+        }
+    }
+
+    // ---------------- Navigation ----------------
+
+    &-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        margin-top: 45px;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+
+            color: rgba(255, 255, 255, 0.55);
+
+            font-size: 16px;
+
+            text-decoration: none;
+
+            transition:
+                color 0.3s ease,
+                transform 0.3s ease;
+
+            &:hover,
+            &.active {
+                color: #fff;
+
+                transform: translateX(5px);
+            }
+        }
+    }
+
+    // ---------------- Language ----------------
+
+    &-language {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        margin-top: 30px;
+
+        padding: 0;
+
+        border: 0;
+
+        background: transparent;
+
+        color: rgba(255, 255, 255, 0.65);
+
+        font-size: 14px;
+
+        cursor: pointer;
+
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: #fff;
+        }
+    }
+}
