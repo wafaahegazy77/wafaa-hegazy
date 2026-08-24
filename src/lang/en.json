@@ -24,6 +24,17 @@
         "intro": "ABOUT",
         "titleFirst": "My Journey &",
         "titleHighlight": "Vision"
+    },
+    "experience": {
+        "intro": "Experience",
+        "titleFirst": "My Professional",
+        "titleHighlight": "Journey",
+        "visitCompany": "Visit Company"
+    },
+    "skills": {
+        "intro": "Skills",
+        "titleFirst": "Core",
+        "titleHighlight": "Competencies"
     }
 
 }

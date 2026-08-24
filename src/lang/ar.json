@@ -24,6 +24,17 @@
         "intro": "نبذة عني",
         "titleFirst": "رحلتي و",
         "titleHighlight": "رؤيتي"
+    },
+    "experience": {
+        "intro": "الخبرات",
+        "titleFirst": "مسيرتي",
+        "titleHighlight": "المهنية",
+        "visitCompany": "زيارة الشركة"
+    },
+    "skills": {
+        "intro": "المهارات",
+        "titleFirst": "أهم",
+        "titleHighlight": "مهاراتي"
     }
 
 }

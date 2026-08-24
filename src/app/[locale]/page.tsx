@@ -8,6 +8,8 @@ import Sidebar from "@/components/layout/Sidebar";
 import homeEn from "@/mock-api/home.en.json";
 import homeAr from "@/mock-api/home.ar.json";
 import About from "@/components/home/About/About";
+import Experience from "@/components/home/Experience/Experience";
+import Skills from "@/components/home/Skills/Skills";
 
 export default async function Home() {
     const locale = await getLocale();
@@ -26,6 +28,9 @@ export default async function Home() {
                     <div className="col-lg-8">
                         <main className="main">
                             <Hero />
+                            <About />
+                            <Experience/>
+                            <Skills />
                             <About />
                         </main>
 

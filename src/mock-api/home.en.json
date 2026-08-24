@@ -40,6 +40,74 @@
     },
     "about": {
         "description": "Front-End development is at the core of my work, where I transform ideas and designs into refined, responsive, and engaging digital experiences. I also explore graphic design, UI/UX, visual content, and digital media, bringing a creative perspective to every project I take on. Teaching allows me to share knowledge, simplify complex ideas, and help others grow. I’m always driven by curiosity and a willingness to explore new challenges, embrace different experiences, and keep evolving through everything I create."
+    },
+    "experience": [
+        {
+            "role": "Front-End Developer",
+            "company": "Inspire Studio",
+            "date": "Jul 2020 – Present",
+            "location": "Remote | Riyadh, KSA",
+            "companyUrl": "",
+            "details": [
+                "Delivered 150+ front-end solutions, including responsive websites, landing pages, dashboards, and web interfaces across multiple industries.",
+                "Currently developing modern web applications using React.js and Next.js, adopting component-based architecture and reusable UI patterns.",
+                "Translated Figma and Adobe XD designs into pixel-perfect, responsive interfaces with strong cross-device compatibility.",
+                "Built reusable UI components and integrated dynamic interfaces with REST APIs.",
+                "Implemented interactive experiences and animations using GSAP, JavaScript, and modern CSS.",
+                "Optimized front-end performance and resolved complex UI, responsiveness, and cross-browser issues.",
+                "Collaborated with designers and backend developers within Agile/Scrum teams throughout development and delivery."
+            ]
+        },
+        {
+            "role": "Freelancer",
+            "company": "Self-Employed",
+            "date": "Jan 2022 – Present",
+            "location": "Remote",
+            "companyUrl": "",
+            "details": [
+                "Delivered 50+ freelance projects across front-end development, UI/UX, branding, and digital design for diverse client needs.",
+                "Designed and developed responsive web interfaces, translating client requirements into functional, user-focused digital experiences.",
+                "Created 20+ visual assets and social media designs, supporting brand identity and digital presence.",
+                "Managed brand content across social platforms and collaborated directly with clients from concept through delivery."
+            ]
+        },
+        {
+            "role": "ICT Instructor",
+            "company": "Arab American Center",
+            "date": "Sep 2022 – Jun 2024",
+            "location": "Part-time | Cairo",
+            "companyUrl": "",
+            "details": [
+                "Delivered structured ICT and programming lessons to 20+ students across Grades 4–9, strengthening digital literacy and technical understanding.",
+                "Simplified programming and technical concepts into clear, age-appropriate explanations through practical examples.",
+                "Applied project-based learning to develop students’ problem-solving and logical thinking skills.",
+                "Managed both online and in-person classes while maintaining student engagement across different learning environments."
+            ]
+        }
+    ],
+    "skills": {
+        "categories": [
+            {
+                "title": "Front-End Development",
+                "skills": "React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Sass, Bootstrap, Responsive Web Development, Reusable UI Components, REST API Integration"
+            },
+            {
+                "title": "Performance & Quality",
+                "skills": "Performance Optimization, Cross-Browser Compatibility, SEO Best Practices, Debugging, Manual Testing"
+            },
+            {
+                "title": "UI/UX & Interface Design",
+                "skills": "Figma, Adobe XD, Design Systems, Wireframing, Prototyping, Pixel-Perfect Implementation"
+            },
+            {
+                "title": "Graphic Design & Branding",
+                "skills": "Photoshop, Illustrator, Social Media Design, Visual Branding, Creative Direction"
+            },
+            {
+                "title": "Tools & Workflow",
+                "skills": "Git, GitHub, Agile/Scrum, Jira, Trello, WordPress"
+            }
+        ]
     }
 
 
