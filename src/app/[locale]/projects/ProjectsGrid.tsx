@@ -1,0 +1,130 @@
+"use client";
+
+import { useState } from "react";
+import ProjectCard from "@/components/projects/ProjectCard";
+
+interface Project {
+    title: string;
+    category: string;
+    description: string;
+    technologies: string[];
+    image: string;
+    url: string;
+}
+
+interface ProjectsGridProps {
+    projects: Project[];
+}
+
+const PROJECTS_PER_PAGE = 8;
+
+const ProjectsGrid = ({ projects }: ProjectsGridProps) => {
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const totalPages = Math.ceil(
+        projects.length / PROJECTS_PER_PAGE
+    );
+
+    const startIndex =
+        (currentPage - 1) * PROJECTS_PER_PAGE;
+
+    const currentProjects = projects.slice(
+        startIndex,
+        startIndex + PROJECTS_PER_PAGE
+    );
+
+    const changePage = (page: number) => {
+        setCurrentPage(page);
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+        });
+    };
+
+    return (
+        <div className="portfolio-projects-page-grid-wrapper">
+
+            {/* Projects */}
+            <div className="portfolio-projects-page-grid">
+
+                <div className="row g-4">
+
+                    {currentProjects.map((project, index) => (
+                        <div
+                            className="col-lg-3 col-md-6"
+                            key={`${project.title}-${startIndex + index}`}
+                        >
+                            <ProjectCard
+                                project={project}
+                            />
+                        </div>
+                    ))}
+
+                </div>
+
+            </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+                <nav
+                    className="portfolio-projects-pagination"
+                    aria-label="Projects pagination"
+                >
+
+                    <button
+                        type="button"
+                        disabled={currentPage === 1}
+                        onClick={() =>
+                            changePage(currentPage - 1)
+                        }
+                        aria-label="Previous page"
+                    >
+                        <i className="fa-regular fa-arrow-left"></i>
+                    </button>
+
+                    <div className="portfolio-projects-pagination-pages">
+
+                        {Array.from(
+                            { length: totalPages },
+                            (_, index) => index + 1
+                        ).map((page) => (
+
+                            <button
+                                type="button"
+                                key={page}
+                                className={
+                                    currentPage === page
+                                        ? "active"
+                                        : ""
+                                }
+                                onClick={() =>
+                                    changePage(page)
+                                }
+                            >
+                                {String(page).padStart(2, "0")}
+                            </button>
+
+                        ))}
+
+                    </div>
+
+                    <button
+                        type="button"
+                        disabled={currentPage === totalPages}
+                        onClick={() =>
+                            changePage(currentPage + 1)
+                        }
+                        aria-label="Next page"
+                    >
+                        <i className="fa-regular fa-arrow-right"></i>
+                    </button>
+
+                </nav>
+            )}
+
+        </div>
+    );
+};
+
+export default ProjectsGrid;

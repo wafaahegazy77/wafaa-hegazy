@@ -10,6 +10,8 @@ import homeAr from "@/mock-api/home.ar.json";
 import About from "@/components/home/About/About";
 import Experience from "@/components/home/Experience/Experience";
 import Skills from "@/components/home/Skills/Skills";
+import Projects from "@/components/home/Projects/Projects";
+import Contact from "@/components/home/Contact/Contact";
 
 export default async function Home() {
     const locale = await getLocale();
@@ -31,7 +33,8 @@ export default async function Home() {
                             <About />
                             <Experience/>
                             <Skills />
-                            <About />
+                            <Projects />
+                            <Contact/>
                         </main>
 
                         {/* <Footer /> */}

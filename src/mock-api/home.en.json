@@ -108,7 +108,514 @@
                 "skills": "Git, GitHub, Agile/Scrum, Jira, Trello, WordPress"
             }
         ]
-    }
+    },
+    "projects": [
+        {
+            "title": "Artevo",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/artevo.png",
+            "url": "https://wafaahegazy77.github.io/artevo/01-architecture"
+        },
+        {
+            "title": "Tuwaiq & Han",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/tuwaiq_han.png",
+            "url": "http://wafaa.alyomhost.org/tuwaiq_han/index.html"
+        },
+        {
+            "title": "Elfanar",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/elfanar.png",
+            "url": "https://wafaa.alyomhost.org/elfanar-1/index.html"
+        },
+        {
+            "title": "Nesma Industries",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/nui.png",
+            "url": "https://wafaa.alyomhost.org/nui/index.html"
+        },
+        {
+            "title": "Holol Alyom",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/holol_alyom.png",
+            "url": "https://wafaa.alyomhost.org/holol_alyom/index.html"
+        },
+        {
+            "title": "Qoda",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/qoda.png",
+            "url": "https://wafaahegazy77.github.io/quda/home1.html"
+        },
+        {
+            "title": "Ahmed Saeed",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/ahmed_saeed.png",
+            "url": "https://wafaa.alyomhost.org/ahmed_saeed_2/index.html"
+        },
+        {
+            "title": "The Chord",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/the_chord.png",
+            "url": "https://wafaahegazy77.github.io/Chord/"
+        },
+        {
+            "title": "Silent Trigger",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/silent_trigger.png",
+            "url": "https://wafaa.alyomhost.org/silent_trigger/index.html"
+        },
+        {
+            "title": "E-Law",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/e_law.PNG",
+            "url": "https://wafaa.alyomhost.org/e_law/index.html"
+        },
+        {
+            "title": "Hala Alhashmi",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/hala.PNG",
+            "url": "https://wafaa.alyomhost.org/hala_2/index.html#"
+        },
+        {
+            "title": "Tfasyl Elward",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/tfasyl_elward.PNG",
+            "url": "https://wafaa.alyomhost.org/tfasyl_elward/index.html#"
+        },
+        {
+            "title": "Tbweeb",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/tbweeb.PNG",
+            "url": "https://wafaa.alyomhost.org/tbweeb/index.html"
+        },
+        {
+            "title": "Algamer",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/algamer.PNG",
+            "url": "https://wafaa.alyomhost.org/algamer/index.html#"
+        },
+        {
+            "title": "Pink Moon",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/pink_moon.PNG",
+            "url": "https://wafaa.alyomhost.org/pink_moon/index.html#"
+        },
+        {
+            "title": "Ocean",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/ocean.PNG",
+            "url": "https://wafaa.alyomhost.org/ocean/index.html"
+        },
+        {
+            "title": "Nesma Industries",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/nesma_united_industries.PNG",
+            "url": "https://wafaa.alyomhost.org/nesma_united_industries/index.html"
+        },
+        {
+            "title": "Roaya",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/roaya.PNG",
+            "url": "https://wafaa.alyomhost.org/ro2ya_zc/index.html#"
+        },
+        {
+            "title": "Basics React",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/react_1.PNG",
+            "url": "https://wafaahegazy77.github.io/portofolio_react/"
+        },
+        {
+            "title": "Fahad Academy",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/fahad.PNG",
+            "url": "https://wafaa.alyomhost.org/fahad_6/index.html"
+        },
+        {
+            "title": "City Bike",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/city_bike.PNG",
+            "url": "https://wafaa.alyomhost.org/city_bike_1/index.html"
+        },
+        {
+            "title": "Tabaa Tech",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/tabaa.PNG",
+            "url": "https://wafaa.alyomhost.org/tab3a/index.html"
+        },
+        {
+            "title": "Juhood",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/juhood.PNG",
+            "url": "https://wafaa.alyomhost.org/juhood/index.html"
+        },
+        {
+            "title": "Wjeen",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/wjeen.png",
+            "url": "https://wafaa.alyomhost.org/wjeen2/index.html"
+        },
+        {
+            "title": "Wow Health",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/wow_health.PNG",
+            "url": "https://wafaa.alyomhost.org/wow_health/index.html"
+        },
+        {
+            "title": "Orabel",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/orabel.PNG",
+            "url": "https://wafaa.alyomhost.org/orabel/index.html"
+        },
+        {
+            "title": "Techno Sensor",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/techno_sensor.PNG",
+            "url": "https://wafaa.alyomhost.org/techno_sensor_2/index.html"
+        },
+        {
+            "title": "T & T",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/t_t.PNG",
+            "url": "https://wafaa.alyomhost.org/t_t/index.html"
+        },
+        {
+            "title": "Islamic Learn",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/islamic_learn.PNG",
+            "url": "https://wafaa.alyomhost.org/islamic_learn/index.html"
+        },
+        {
+            "title": "Ienmtr",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/ienmtr.PNG",
+            "url": "https://wafaa.alyomhost.org/ienmtr2/index.html"
+        },
+        {
+            "title": "Jayden",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/jayden.PNG",
+            "url": "https://wafaa.alyomhost.org/jayden2_2/index.html"
+        },
+        {
+            "title": "Well",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/well.PNG",
+            "url": "https://wafaa.alyomhost.org/well_5/index.html"
+        },
+        {
+            "title": "Thmanen",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/thmanen.PNG",
+            "url": "https://wafaa.alyomhost.org/thmanen/index.html"
+        },
+        {
+            "title": "Alhanger",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/alhanger.PNG",
+            "url": "https://wafaa.alyomhost.org/alhanger/index.html"
+        },
+        {
+            "title": "Legal Vision",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/legal_vision.PNG",
+            "url": "https://wafaa.alyomhost.org/legal_vision_2/index.html"
+        },
+        {
+            "title": "Youdra",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/youdra2.PNG",
+            "url": "https://wafaa.alyomhost.org/youdra2/index.html"
+        },
+        {
+            "title": "True App",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/true_app.PNG",
+            "url": "https://wafaa.alyomhost.org/true/index.html"
+        },
+        {
+            "title": "Alaqbal",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/alaqbal.PNG",
+            "url": "https://wafaa.alyomhost.org/alaqbal_2/index.html"
+        },
+        {
+            "title": "Sawko",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/sawko.PNG",
+            "url": "https://wafaa.alyomhost.org/sawko_2/index.html"
+        },
+        {
+            "title": "Footprint",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/footprint.PNG",
+            "url": "https://wafaa.alyomhost.org/footprint_2/index.html"
+        },
+        {
+            "title": "Weel",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/weel.PNG",
+            "url": "https://wafaa.alyomhost.org/weel/index.html"
+        },
+        {
+            "title": "Procare",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/procare.PNG",
+            "url": "https://wafaa.alyomhost.org/procare_3/index.html"
+        },
+        {
+            "title": "Golden Bird",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/golden_bird.PNG",
+            "url": "https://wafaa.alyomhost.org/golden_bird/index.html"
+        },
+        {
+            "title": "Healthy House",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/healthy_house.PNG",
+            "url": "https://wafaa.alyomhost.org/healthy_house3/index.html"
+        },
+        {
+            "title": "MBC",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/mbc.PNG",
+            "url": "https://wafaa.alyomhost.org/mbc_2/index.html"
+        },
+        {
+            "title": "T-Connect",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/t_connect.PNG",
+            "url": "https://wafaa.alyomhost.org/t_connect2/index.html"
+        },
+        {
+            "title": "Healthy House",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/healthy_house2.PNG",
+            "url": "https://wafaa.alyomhost.org/healthy_house/index.html"
+        },
+        {
+            "title": "Lamis Journey",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/lamis_journey.PNG",
+            "url": "https://wafaa.alyomhost.org/lamis_journey/index.html"
+        },
+        {
+            "title": "Tawla",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/tawla.PNG",
+            "url": "https://wafaa.alyomhost.org/tawla/index.html"
+        },
+        {
+            "title": "Naqawa",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/naqawa.PNG",
+            "url": "https://wafaa.alyomhost.org/naqawa/index.html"
+        },
+        {
+            "title": "Bena2y",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/bena2y.PNG",
+            "url": "https://wafaa.alyomhost.org/bena2y_3/index.html"
+        },
+        {
+            "title": "Al3youn",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/al3youn.PNG",
+            "url": "https://wafaa.alyomhost.org/al3youn/index.html"
+        },
+        {
+            "title": "Construction",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/construction_costs.PNG",
+            "url": "https://wafaa.alyomhost.org/construction_costs/index.html"
+        },
+        {
+            "title": "Night Star",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/night_star.PNG",
+            "url": "https://wafaa.alyomhost.org/night_star/index.html"
+        },
+        {
+            "title": "Yaqin",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/yaqin.PNG",
+            "url": "https://wafaa.alyomhost.org/yaqin/index.html"
+        },
+        {
+            "title": "Modern Model",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/modern_model2.PNG",
+            "url": "https://wafaa.alyomhost.org/modernModel/index.html"
+        },
+        {
+            "title": "Modern Model",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/modern_model.PNG",
+            "url": "https://wafaa.alyomhost.org/modern_model/index.html"
+        },
+        {
+            "title": "CMI Defence",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/cmiDefence.PNG",
+            "url": "https://wafaa.alyomhost.org/cmiDefence_4/index.html"
+        },
+        {
+            "title": "Cup N Cone",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/cup_n_cone.PNG",
+            "url": "https://wafaa.alyomhost.org/cup_n_cone/index.html"
+        },
+        {
+            "title": "Al Bustan",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/al_bustan.PNG",
+            "url": "https://wafaa.alyomhost.org/al_bustan/index.html"
+        },
+        {
+            "title": "Re7lati",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/re7lati.PNG",
+            "url": "https://wafaa.alyomhost.org/re7lati_3/index.html"
+        },
+        {
+            "title": "Mersalk",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/mersalk.PNG",
+            "url": "https://wafaa.alyomhost.org/mersalk/index.html"
+        },
+        {
+            "title": "AHG",
+            "category": "Web Development",
+            "description": "",
+            "technologies": [],
+            "image": "/images/projects/ahg.PNG",
+            "url": "https://wafaa.alyomhost.org/ahg2/index.html"
+        }
+    ]
+
 
 
     

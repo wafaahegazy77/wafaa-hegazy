@@ -15,6 +15,7 @@ interface SkillsStackProps {
 
 const CARD_GAP = 18;
 const CARD_SCALE_STEP = 0.025;
+const CARD_BLUR = 8;
 
 const SkillsStack = ({ categories }: SkillsStackProps) => {
     const stackRef = useRef<HTMLDivElement>(null);
@@ -37,7 +38,6 @@ const SkillsStack = ({ categories }: SkillsStackProps) => {
 
             /*
              * Total distance required to build the stack.
-             * Each card gets its own moment to reach the stack position.
              */
             const stackDistance =
                 (cards.length - 1) * cardHeight;
@@ -51,6 +51,12 @@ const SkillsStack = ({ categories }: SkillsStackProps) => {
              * Prepare cards.
              */
             cards.forEach((card, index) => {
+                const inner = card.querySelector<HTMLElement>(
+                    ".portfolio-skills-card-inner"
+                );
+
+                if (!inner) return;
+
                 gsap.set(card, {
                     position: "absolute",
                     top: 0,
@@ -61,6 +67,19 @@ const SkillsStack = ({ categories }: SkillsStackProps) => {
 
                 gsap.set(card, {
                     y: index * cardHeight,
+                });
+
+                /*
+                 * Cards that are still below the stack
+                 * start slightly blurred.
+                 *
+                 * The first card stays completely clear.
+                 */
+                gsap.set(inner, {
+                    filter:
+                        index === 0
+                            ? "blur(0px)"
+                            : `blur(${CARD_BLUR}px)`,
                 });
             });
 
@@ -90,10 +109,17 @@ const SkillsStack = ({ categories }: SkillsStackProps) => {
             cards.forEach((card, index) => {
                 if (index === 0) return;
 
+                const inner = card.querySelector<HTMLElement>(
+                    ".portfolio-skills-card-inner"
+                );
+
+                if (!inner) return;
+
                 const previousCards = cards.slice(0, index);
 
                 /*
-                 * Move current card to the stack position.
+                 * Move the current card into the stack
+                 * while removing its blur.
                  */
                 timeline.to(
                     card,
@@ -107,30 +133,50 @@ const SkillsStack = ({ categories }: SkillsStackProps) => {
                     index - 1
                 );
 
+                timeline.to(
+                    inner,
+                    {
+                        filter: "blur(0px)",
+
+                        duration: 1,
+
+                        ease: "none",
+                    },
+                    index - 1
+                );
+
                 /*
                  * Slightly scale previous cards.
                  */
-                previousCards.forEach((previousCard, previousIndex) => {
-                    timeline.to(
-                        previousCard,
-                        {
-                            scale:
-                                1 -
-                                (index - previousIndex) *
-                                    CARD_SCALE_STEP,
+                previousCards.forEach(
+                    (previousCard, previousIndex) => {
+                        const previousInner =
+                            previousCard.querySelector<HTMLElement>(
+                                ".portfolio-skills-card-inner"
+                            );
 
-                            duration: 1,
+                        if (!previousInner) return;
 
-                            ease: "none",
-                        },
-                        index - 1
-                    );
-                });
+                        timeline.to(
+                            previousInner,
+                            {
+                                scale:
+                                    1 -
+                                    (index - previousIndex) *
+                                        CARD_SCALE_STEP,
+
+                                duration: 1,
+
+                                ease: "none",
+                            },
+                            index - 1
+                        );
+                    }
+                );
             });
 
             /*
-             * Keep the final stack visible for a short moment,
-             * then move the whole section naturally out.
+             * Keep the final stack visible for a short moment.
              */
             timeline.to(
                 {},

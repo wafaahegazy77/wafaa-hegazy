@@ -35,6 +35,25 @@
         "intro": "Skills",
         "titleFirst": "Core",
         "titleHighlight": "Competencies"
+    },
+    "projects": {
+        "intro": "Selected Work",
+        "titleFirst": "Featured",
+        "titleHighlight": "Projects",
+        "viewAll": "All Projects"
+    },
+    "contact": {
+        "intro": "Get In Touch",
+        "titleFirst": "Let's",
+        "titleHighlight": "Connect",
+        "name": "Your Name",
+        "email": "Your Email",
+        "subject": "Subject",
+        "message": "Your Message",
+        "send": "Send Message",
+        "sending": "Sending...",
+        "success": "Message sent successfully.",
+        "error": "Something went wrong. Please try again."
     }
 
 }

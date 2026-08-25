@@ -35,6 +35,25 @@
         "intro": "المهارات",
         "titleFirst": "أهم",
         "titleHighlight": "مهاراتي"
+    },
+    "projects": {
+        "intro": "أعمال مختارة",
+        "titleFirst": "أبرز",
+        "titleHighlight": "المشاريع",
+        "viewAll": "كل المشاريع"
+    },
+    "contact": {
+        "intro": "تواصل معي",
+        "titleFirst": "لنتواصل",
+        "titleHighlight": "معًا",
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "subject": "الموضوع",
+        "message": "رسالتك",
+        "send": "إرسال الرسالة",
+        "sending": "جارٍ الإرسال...",
+        "success": "تم إرسال الرسالة بنجاح.",
+        "error": "حدث خطأ. حاول مرة أخرى."
     }
 
 }
