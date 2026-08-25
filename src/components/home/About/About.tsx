@@ -2,6 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { getHomeData } from "@/lib/api/home";
 
+import AboutDetails from "./AboutDetails";
+
 import "./_About.scss";
 
 const About = async () => {
@@ -9,8 +11,32 @@ const About = async () => {
     const t = await getTranslations("about");
     const data = await getHomeData(locale);
 
+    const aboutItems = [
+        {
+            title: t("education.title"),
+            description: data.about.education,
+            icon: "fa-graduation-cap",
+            progress: true,
+        },
+        {
+            title: t("development.title"),
+            description: data.about.development,
+            icon: "fa-code",
+            progress: true,
+        },
+        {
+            title: t("beyond.title"),
+            description: data.about.beyond,
+            icon: "fa-layer-group",
+            progress: false,
+        },
+    ];
+
     return (
-        <section id="about" className="portfolio-about">
+        <section
+            id="about"
+            className="portfolio-about"
+        >
 
             <div className="portfolio-about-content">
 
@@ -30,14 +56,8 @@ const About = async () => {
 
                 </div>
 
-                {/* Description */}
-                <div className="portfolio-about-description">
-
-                    <p>
-                        {data.about.description}
-                    </p>
-
-                </div>
+                {/* About Items */}
+                <AboutDetails items={aboutItems} />
 
             </div>
 

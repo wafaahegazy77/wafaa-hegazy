@@ -23,7 +23,18 @@
     "about": {
         "intro": "ABOUT",
         "titleFirst": "My Journey &",
-        "titleHighlight": "Vision"
+        "titleHighlight": "Vision",
+        "education": {
+            "title": "Education & Background"
+        },
+
+        "development": {
+            "title": "Front-End Development"
+        },
+
+        "beyond": {
+            "title": "Beyond Development"
+        }
     },
     "experience": {
         "intro": "Experience",

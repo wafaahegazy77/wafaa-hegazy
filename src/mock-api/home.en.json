@@ -36,10 +36,14 @@
             "line2": "Grow Through",
             "highlight": "Digital Innovation"
         },
-        "description": "Front-End development is at the core of my work, focused on transforming ideas and designs into refined, responsive, and interactive digital experiences."
+        "description": "I turn complex problems into smart, practical solutions — bringing together technology, creativity, and strategic thinking to tackle challenges across different fields."
     },
     "about": {
-        "description": "Front-End development is at the core of my work, where I transform ideas and designs into refined, responsive, and engaging digital experiences. I also explore graphic design, UI/UX, visual content, and digital media, bringing a creative perspective to every project I take on. Teaching allows me to share knowledge, simplify complex ideas, and help others grow. I’m always driven by curiosity and a willingness to explore new challenges, embrace different experiences, and keep evolving through everything I create."
+        "education": "A Bachelor's degree in Information Technology from the Faculty of Computers and Information, provides a strong foundation in technology, programming, problem-solving, and analytical thinking. This academic background shaped a structured approach to understanding complex challenges and turning them into practical solutions.",
+
+        "development": "Specialized in building modern, responsive web experiences with a strong focus on clean code, intuitive interfaces, performance, and attention to detail. From translating ideas and designs into polished digital products to creating engaging user experiences, every project is approached with a balance of technical precision and creative thinking.",
+
+        "beyond": "Beyond front-end development, experience spans programming education, UI/UX design, visual design, digital marketing, and technical problem-solving. This diverse skill set makes it possible to approach challenges from different perspectives and contribute wherever technology, creativity, and strategic thinking come together."
     },
     "experience": [
         {

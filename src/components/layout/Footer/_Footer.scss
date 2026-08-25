@@ -1,11 +1,18 @@
-.footer_section {
+.portfolio-footer {
     position: relative;
+    width: 100%;
+    padding: 5px 0 70px 0;
 
+    .portfolio-footer-content {
+        width: 100%;
+        text-align: center;
 
+        p {
+            margin: 0;
 
-}
-
-@media screen and (max-width: 991px) {
-
-
+            font-size: 15px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.45);
+        }
+    }
 }

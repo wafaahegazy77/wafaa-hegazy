@@ -219,10 +219,10 @@ const Contact = () => {
 
                                 <button
                                     type="submit"
-                                    className="butn white_border_butn hvr-icon-slide-out-in px-5"
+                                    className="butn gradient_butn hvr-txt-trans px-5"
                                     disabled={isSending}
                                 >
-                                    <div className="txt">
+                                    <div className="txt" data-text={t("send")}>
                                         <span>
                                             {isSending
                                                 ? t("sending")
@@ -230,13 +230,6 @@ const Contact = () => {
                                         </span>
                                     </div>
 
-                                    <span className="hvr-icon hvr-icon-current">
-                                        <i className="fa-regular fa-arrow-up-right"></i>
-                                    </span>
-
-                                    <span className="hvr-icon hvr-icon-next">
-                                        <i className="fa-regular fa-arrow-right"></i>
-                                    </span>
 
                                 </button>
 

@@ -23,7 +23,18 @@
     "about": {
         "intro": "نبذة عني",
         "titleFirst": "رحلتي و",
-        "titleHighlight": "رؤيتي"
+        "titleHighlight": "رؤيتي",
+        "education": {
+            "title": "التعليم والخلفية الأكاديمية"
+        },
+
+        "development": {
+            "title": "تطوير الواجهات الأمامية"
+        },
+
+        "beyond": {
+            "title": "ما وراء التطوير"
+        }
     },
     "experience": {
         "intro": "الخبرات",

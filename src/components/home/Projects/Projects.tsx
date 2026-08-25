@@ -22,7 +22,7 @@ const Projects = async () => {
 
                 {/* Section Heading */}
                 <div className="sec_head mb-5 pb-4 ">
-                    <div className="d-flex align-items-end justify-content-between">
+                    <div className="d-flex align-items-end justify-content-between flex-wrap">
                         <div className="">
                             <span className="badge">
                                 {t("intro")}
@@ -63,7 +63,7 @@ const Projects = async () => {
                 <div className="portfolio-projects-list">
                     <div className="row">
                         {featuredProjects.map((project, index) => (
-                            <div className="col-lg-4">
+                            <div className="col-lg-4" key={`${project.title}-${index}`}>
                                 <ProjectCard
                                     project={project}
                                 />

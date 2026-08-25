@@ -34,7 +34,7 @@ const Hero = async () => {
 
 
                 {/* Description */}
-                <div className="portfolio-hero-description">
+                <div className="portfolio-hero-description col-lg-10">
 
                     <p>
                         {data.hero.description}

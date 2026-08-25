@@ -245,3 +245,11 @@
         font-size: 40px !important;
     }
 }
+
+html[dir="rtl"]{
+
+    .portfolio-sidebar-info-item a {
+        direction: ltr;
+        display: inline-block;
+    }
+}
