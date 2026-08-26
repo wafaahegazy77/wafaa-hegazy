@@ -20,6 +20,8 @@ export default async function Home() {
 
     return (
         <>
+            <Navbar />
+
             <div className="container-fluid px-lg-5">
                 <div className="row">
 
@@ -43,7 +45,6 @@ export default async function Home() {
                 </div>
             </div>
 
-            <Navbar />
 
             <div className="portfolio-page-video">
                 <video

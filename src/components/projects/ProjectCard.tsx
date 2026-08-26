@@ -3,8 +3,6 @@ import "./_ProjectCard.scss";
 interface Project {
     title: string;
     category: string;
-    description: string;
-    technologies: string[];
     image: string;
     url: string;
 }
@@ -24,27 +22,9 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
                     {project.category}
                 </span>
 
-                <h3>
+                <h3 className="fsz-25">
                     {project.title}
                 </h3>
-
-                {project.description && (
-                    <p>
-                        {project.description}
-                    </p>
-                )}
-
-                {project.technologies.length > 0 && (
-                    <div className="portfolio-project-technologies">
-
-                        {project.technologies.map((technology) => (
-                            <span key={technology}>
-                                {technology}
-                            </span>
-                        ))}
-
-                    </div>
-                )}
 
             </div>
 

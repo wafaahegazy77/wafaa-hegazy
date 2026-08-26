@@ -2,9 +2,11 @@
     border: 1px solid rgba(255, 255, 255, 0.093);
     border-radius: 25px;
     padding: 10px;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(5px);
     position: relative;
-    padding-bottom: 210px;
+    padding-bottom: 190px;
+    margin-bottom: 35px; 
+    transition: all .3s linear;
 
     .portfolio-project-media {
         position: absolute;
@@ -12,23 +14,28 @@
         background-size: contain;
         display: block;
         z-index: 5;
-        width: 285px;
-        height: 145px;
-        background-repeat: no-repeat;
-        background-position: center;
+        width: 280px;
+        height: 160px;
+        transition: all .3s linear;
+        display: block;
+        position: absolute;
+        bottom: 0;
         left: 50%;
         transform: translateX(-50%);
-        bottom: 35px;
-        transition: all 0.3s linear;
         img {
-            width: 189px;
-            height: 119px;
-            position: relative;
-            display: block;
+            z-index: -1;
+            pointer-events: none;
+            width: 220px;
+            height: 146px;
             margin: auto;
-            z-index: 0;
-            top: 8px;
-            pointer-events: none
+            display: block;
+            position: relative;
+            top: 2px;
+            border-radius: 5px;
+            left: -2px;
+            object-fit: cover;  
+            object-position: top;
+            border: 2px solid #000;
         }
     }
 
@@ -37,7 +44,7 @@
         padding-top: 15px;
         .portfolio-project-category {
             font-size: 12px;
-            color: var(--primary);
+            color: var(--secondary);
             margin-bottom: 10px;
             display: block;
 
@@ -64,4 +71,9 @@
         }
     }
     
+    &:hover {
+        border-color: #4e6dff2e;
+        transform: translateY(-10px);
+        box-shadow: 0 0px 15px #263ed827, 0 0 35px #3155e71b, 0 0 60px #4e6dff2e;
+    }
 }

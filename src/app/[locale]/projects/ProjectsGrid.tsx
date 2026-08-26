@@ -16,7 +16,7 @@ interface ProjectsGridProps {
     projects: Project[];
 }
 
-const PROJECTS_PER_PAGE = 8;
+const PROJECTS_PER_PAGE = 9;
 
 const ProjectsGrid = ({ projects }: ProjectsGridProps) => {
     const [currentPage, setCurrentPage] = useState(1);
@@ -48,11 +48,11 @@ const ProjectsGrid = ({ projects }: ProjectsGridProps) => {
             {/* Projects */}
             <div className="portfolio-projects-page-grid">
 
-                <div className="row g-4">
+                <div className="row">
 
                     {currentProjects.map((project, index) => (
                         <div
-                            className="col-lg-3 col-md-6"
+                            className="col-lg-4 col-md-6"
                             key={`${project.title}-${startIndex + index}`}
                         >
                             <ProjectCard

@@ -12,7 +12,7 @@
 
     .portfolio-about-list {
         width: 100%;
-        min-height: 440px !important;
+        min-height: 440px;
     }
 
     .portfolio-about-item {
@@ -27,8 +27,7 @@
 
         padding: 10px 0;
 
-
-        // opacity: 0.5;
+        opacity: 0.5;
 
         cursor: pointer;
 
@@ -49,7 +48,6 @@
                 background: rgba(255, 255, 255, 0.035);
 
                 border-radius: 15px;
-                opacity: 1;
             }
 
             .portfolio-about-item-description {
@@ -66,10 +64,21 @@
 
             .portfolio-about-item-progress {
                 opacity: 1;
+            }
 
-                span.active {
-                    transform: scaleY(1);
-                }
+            .portfolio-about-item-progress span.active {
+                animation:
+                    about-progress-fill 3.5s linear forwards;
+            }
+        }
+
+        // ---------------- Pause On Hover ----------------
+
+        &:hover {
+
+            .portfolio-about-item-progress
+            span.active {
+                animation-play-state: paused;
             }
         }
     }
@@ -94,7 +103,7 @@
 
     .portfolio-about-item-icon {
         position: relative;
-        z-index: 4;
+        z-index: 2;
 
         width: 52px;
         height: 52px;
@@ -126,7 +135,6 @@
         position: absolute;
 
         inset-inline-start: 50%;
-
         top: 52px;
 
         width: 3px;
@@ -142,25 +150,23 @@
 
         opacity: 0;
 
-        transition: opacity 0.3s ease;
-        z-index: -1;
+        transition:
+            opacity 0.3s ease;
+    }
 
-        span {
-            display: block;
+    .portfolio-about-item-progress span {
+        display: block;
 
-            width: 100%;
-            height: 100%;
+        width: 100%;
+        height: 100%;
 
-            border-radius: inherit;
+        border-radius: inherit;
 
-            background: var(--secondary);
+        background: var(--secondary);
 
-            transform: scaleY(0);
+        transform: scaleY(0);
 
-            transform-origin: top;
-
-            transition: transform 3.5s linear;
-        }
+        transform-origin: top;
     }
 
 
@@ -172,9 +178,11 @@
         min-width: 0;
 
         padding: 14px 0;
-        opacity: 0.7;
+
         transition:
-            all 0.45s ease;
+            padding 0.45s ease,
+            background-color 0.45s ease,
+            border-radius 0.45s ease;
 
         h3 {
             margin: 0;
@@ -213,6 +221,22 @@
             font-size: 18px;
             line-height: 1.9;
             font-weight: 400;
+        }
+    }
+
+
+    // ==================================================
+    // PROGRESS ANIMATION
+    // ==================================================
+
+    @keyframes about-progress-fill {
+
+        from {
+            transform: scaleY(0);
+        }
+
+        to {
+            transform: scaleY(1);
         }
     }
 }

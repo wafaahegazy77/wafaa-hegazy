@@ -65,6 +65,11 @@
         "sending": "Sending...",
         "success": "Message sent successfully.",
         "error": "Something went wrong. Please try again."
+    },
+    "portfolio": {
+        "intro": "PORTFOLIO",
+        "titleFirst": "A Showcase of",
+        "titleHighlight": "My Work"
     }
 
 }
