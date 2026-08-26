@@ -128,7 +128,7 @@
                 &::before {
                     content: "";
                     position: absolute;
-                    top: 1.1em;
+                    top: 1em;
                     inset-inline-start: 0;
 
                     width: 6px;
@@ -177,6 +177,10 @@
 
         .portfolio-experience-details {
             padding-inline-start: 35px;
+        }
+
+        .portfolio-experience-meta {
+            font-size: 12px;
         }
     }
 }

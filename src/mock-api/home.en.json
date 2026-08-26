@@ -232,7 +232,7 @@
         {
             "title": "Seeds",
             "category": "Frontend Development",
-            "image": "/images/projects/seeds.PNG",
+            "image": "/images/projects/seeds.png",
             "url": "https://wafaa.alyomhost.org/seeds/"
         },
         {
@@ -446,7 +446,7 @@
         {
             "title": "Nesma",
             "category": "Frontend Development",
-            "image": "/images/projects/nesma.PNG",
+            "image": "/images/projects/nesma.png",
             "url": "https://www.nesma.com/"
         }
     ]

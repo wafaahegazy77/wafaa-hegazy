@@ -2,7 +2,7 @@
     "sidebar": {
         "name": "وفاء حجازي",
         "role": "مطورة Front-End",
-        "image": "/images/profile_picture.jpeg",
+        "image": "/images/profile_picture0.jpeg",
         "location": "المحلة الكبرى، مصر",
         "email": "wafahegazy7720@gmail.com",
         "phone": "+20 1111 903 007",
@@ -232,7 +232,7 @@
         {
             "title": "Seeds",
             "category": "Frontend Development",
-            "image": "/images/projects/seeds.PNG",
+            "image": "/images/projects/seeds.png",
             "url": "https://wafaa.alyomhost.org/seeds/"
         },
         {
@@ -446,10 +446,11 @@
         {
             "title": "Nesma",
             "category": "Frontend Development",
-            "image": "/images/projects/nesma.PNG",
+            "image": "/images/projects/nesma.png",
             "url": "https://www.nesma.com/"
         }
     ]
+
 
 
     

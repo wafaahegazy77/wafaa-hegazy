@@ -1,5 +1,5 @@
 /* --------------- helper classes --------------- */
-@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&display=swap");
 .g-6, .gx-6 {
   --bs-gutter-x: 4rem;
 }
@@ -2002,7 +2002,6 @@ a:hover .filter-gray {
   margin: 0px;
   box-sizing: border-box;
   text-decoration: none;
-  font-family: var(--font-primary), sans-serif;
   scroll-behavior: smooth;
 }
 *::selection {
@@ -2020,7 +2019,7 @@ a:hover .filter-gray {
 }
 
 body {
-  font-family: "Tajawal", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   overflow-x: hidden;
   background-color: #000;
   color: #fff;
@@ -2708,7 +2707,7 @@ input:focus {
 }
 
 .sec_head .badge {
-  padding: 5px 20px 10px 20px;
+  padding: 7px 20px;
   border-radius: 50px;
   background: rgba(255, 255, 255, 0.0784313725);
   font-size: 12px;
@@ -2719,6 +2718,7 @@ input:focus {
   position: relative;
   backdrop-filter: blur(5px);
   border: solid 1px rgba(255, 255, 255, 0.0745098039);
+  margin-bottom: 15px;
 }
 
 /* --------------- butn --------------- */
@@ -2781,7 +2781,6 @@ input:focus {
 .butn.hvr-txt-trans .txt span {
   display: inline-block;
   transition: all 0.4s ease;
-  padding-bottom: 5px;
   font-weight: bold;
 }
 .butn.hvr-txt-trans .txt::after {
@@ -2792,7 +2791,6 @@ input:focus {
   left: 50%;
   opacity: 0;
   white-space: nowrap;
-  padding-bottom: 5px;
   font-weight: bold;
   transform: translate(-50%, 100%);
   transition: opacity 0.3s, transform 0.3s;
@@ -2851,7 +2849,8 @@ input:focus {
 
 .butn.hvr-icon-slide-out-in {
   position: relative;
-  padding: 0.74rem 65px 0.99rem 25px !important;
+  padding: 0.7rem 1.7rem !important;
+  padding-inline-end: 65px !important;
   overflow: hidden;
 }
 .butn.hvr-icon-slide-out-in .txt {
@@ -3000,4 +2999,34 @@ input:focus {
 html[dir=rtl] {
   @import "bootstrap/dist/css/bootstrap.rtl.min.css";
   @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap");
+}
+html[dir=rtl] body {
+  padding: 0 15px;
+}
+html[dir=rtl] .fa-arrow-right,
+html[dir=rtl] .fa-arrow-left,
+html[dir=rtl] .fa-arrow-up-right {
+  transform: rotateY(180deg);
+}
+html[dir=rtl] .butn.hvr-icon-slide-out-in .hvr-icon-current {
+  left: 10px;
+  right: unset;
+  transform: translate(0, -50%);
+}
+html[dir=rtl] .butn.hvr-icon-slide-out-in .hvr-icon-next {
+  right: 10px;
+  left: unset;
+  transform: translate(150%, -50%);
+}
+html[dir=rtl] .butn.hvr-icon-slide-out-in:hover .txt {
+  transform: translateX(-30px);
+}
+html[dir=rtl] .butn.hvr-icon-slide-out-in:hover .hvr-icon-current {
+  transform: translate(-150%, -50%);
+}
+html[dir=rtl] .butn.hvr-icon-slide-out-in:hover .hvr-icon-next {
+  transform: translate(0, -50%);
+}
+html[dir=rtl] .sec_head h2.fsz-60 {
+  font-size: 30px !important;
 }/*# sourceMappingURL=style.css.map */

@@ -27,8 +27,6 @@
 
         padding: 10px 0;
 
-        opacity: 0.5;
-
         cursor: pointer;
 
         transition:
@@ -53,6 +51,7 @@
                 );
 
                 border-radius: 15px;
+                opacity: 1;
             }
 
             .portfolio-about-item-description {
@@ -197,11 +196,9 @@
         min-width: 0;
 
         padding: 14px 0;
-
+        opacity: .5;
         transition:
-            padding 0.45s ease,
-            background-color 0.45s ease,
-            border-radius 0.45s ease;
+            all 0.45s ease;
 
         h3 {
             margin: 0;
@@ -399,7 +396,7 @@
             top: 42px;
 
             width: 2px;
-            height: 145px;
+            height: 255px;
         }
 
         .portfolio-about-item-content {
@@ -416,8 +413,8 @@
 
         // Don't show custom cursor on touch devices
 
-        .portfolio-about-pause-cursor {
-            display: none;
-        }
+        // .portfolio-about-pause-cursor {
+        //     display: none;
+        // }
     }
 }

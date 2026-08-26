@@ -29,7 +29,7 @@
 .sec_head {
 
     .badge {
-        padding: 5px 20px 10px 20px;
+        padding:  7px 20px;
         border-radius: 50px;
         background: #ffffff14;
         font-size: 12px;
@@ -40,6 +40,7 @@
         position: relative;
         backdrop-filter: blur(5px);
         border: solid 1px #ffffff13;
+        margin-bottom: 15px;    
     }
 
     
@@ -115,7 +116,7 @@
             span {
                 display: inline-block;
                 transition: all 0.4s ease;
-                padding-bottom: 5px;
+                // padding-bottom: 5px;
                 font-weight: bold;
             }
 
@@ -127,7 +128,7 @@
                 left: 50%;
                 opacity: 0;
                 white-space: nowrap;
-                padding-bottom: 5px;
+                // padding-bottom: 5px;
                 font-weight: bold;
                 transform: translate(-50%, 100%);
 
@@ -239,7 +240,8 @@
 
 .butn.hvr-icon-slide-out-in {
     position: relative;
-    padding: .74rem 65px .99rem 25px !important;
+    padding: .7rem 1.7rem !important;
+    padding-inline-end: 65px !important;
     overflow: hidden;
 
     .txt {
@@ -427,5 +429,51 @@ html[dir="rtl"]{
     //     font-family: "Font Awesome 6 Pro" !important;
     // }
 
+    body {
+        padding: 0 15px;
+    }
     
+   .fa-arrow-right ,
+   .fa-arrow-left ,
+   .fa-arrow-up-right {
+        transform: rotateY(180deg);
+    }
+
+    .butn.hvr-icon-slide-out-in {
+        .hvr-icon-current {
+            left:  10px;
+            right: unset;
+            transform:
+                translate(0, -50%);
+        }
+
+        .hvr-icon-next {
+            right: 10px;
+            left: unset;
+            transform:
+                translate(150%, -50%);
+        }
+        &:hover {
+            .txt {
+                transform: translateX(-30px);
+            }
+            .hvr-icon-current {
+                transform:
+                    translate(-150%, -50%);
+            }
+
+            .hvr-icon-next {
+                transform:
+                    translate(0, -50%);
+            }
+        }
+    }
+
+    .sec_head {
+        h2.fsz-60{
+
+            font-size: 30px !important;
+        }
+    }
+
 }

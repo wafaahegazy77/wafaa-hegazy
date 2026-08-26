@@ -60,7 +60,7 @@ const ProjectsPage = async () => {
                     playsInline
                 >
                     <source
-                        src="https://visiblo-theme.tavonline.co/version-3/wp-content/uploads/sites/3/2026/03/12487101_1920_1080_25fps.mp4"
+                        src="/videos/bg.mp4"
                         type="video/mp4"
                     />
                 </video>

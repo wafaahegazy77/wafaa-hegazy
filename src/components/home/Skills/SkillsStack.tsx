@@ -185,7 +185,6 @@ const SkillsStack = ({ categories }: SkillsStackProps) => {
                 }
             );
 
-            ScrollTrigger.refresh();
         }, stackRef);
 
         return () => {
