@@ -6,8 +6,6 @@ import ProjectCard from "@/components/projects/ProjectCard";
 interface Project {
     title: string;
     category: string;
-    description: string;
-    technologies: string[];
     image: string;
     url: string;
 }
