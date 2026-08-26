@@ -23,9 +23,22 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
 
-    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const [cursorPosition, setCursorPosition] = useState({
+        x: 0,
+        y: 0,
+    });
+
+    const [showPauseCursor, setShowPauseCursor] =
+        useState(false);
+
+    const timerRef =
+        useRef<ReturnType<typeof setTimeout> | null>(null);
+
     const startedAtRef = useRef<number>(Date.now());
-    const remainingTimeRef = useRef<number>(AUTO_PLAY_DURATION);
+
+    const remainingTimeRef =
+        useRef<number>(AUTO_PLAY_DURATION);
+
 
     // ---------------- Clear Timer ----------------
 
@@ -35,6 +48,7 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
             timerRef.current = null;
         }
     };
+
 
     // ---------------- Start Timer ----------------
 
@@ -50,10 +64,12 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
         }, duration);
     };
 
+
     // ---------------- Active Item Changed ----------------
 
     useEffect(() => {
-        remainingTimeRef.current = AUTO_PLAY_DURATION;
+        remainingTimeRef.current =
+            AUTO_PLAY_DURATION;
 
         if (!isPaused) {
             startAutoPlayTimer(
@@ -66,17 +82,33 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
         };
     }, [activeIndex, items.length]);
 
+
     // ---------------- Pause ----------------
 
-    const handleMouseEnter = () => {
+    const handleMouseEnter = (
+        event: React.MouseEvent<HTMLElement>,
+        index: number
+    ) => {
+        if (index !== activeIndex) {
+            return;
+        }
+
         setIsPaused(true);
+        setShowPauseCursor(true);
+
+        setCursorPosition({
+            x: event.clientX,
+            y: event.clientY,
+        });
 
         if (timerRef.current) {
             const elapsed =
-                Date.now() - startedAtRef.current;
+                Date.now() -
+                startedAtRef.current;
 
             remainingTimeRef.current = Math.max(
-                remainingTimeRef.current - elapsed,
+                remainingTimeRef.current -
+                    elapsed,
                 0
             );
         }
@@ -84,10 +116,35 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
         clearAutoPlayTimer();
     };
 
+
+    // ---------------- Mouse Move ----------------
+
+    const handleMouseMove = (
+        event: React.MouseEvent<HTMLElement>,
+        index: number
+    ) => {
+        if (index !== activeIndex) {
+            return;
+        }
+
+        setCursorPosition({
+            x: event.clientX,
+            y: event.clientY,
+        });
+    };
+
+
     // ---------------- Resume ----------------
 
-    const handleMouseLeave = () => {
+    const handleMouseLeave = (
+        index: number
+    ) => {
+        if (index !== activeIndex) {
+            return;
+        }
+
         setIsPaused(false);
+        setShowPauseCursor(false);
 
         if (remainingTimeRef.current <= 0) {
             setActiveIndex((current) => {
@@ -102,18 +159,25 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
         );
     };
 
+
     // ---------------- Click ----------------
 
-    const handleItemClick = (index: number) => {
+    const handleItemClick = (
+        index: number
+    ) => {
         if (index === activeIndex) {
             return;
         }
+
+        setShowPauseCursor(false);
+        setIsPaused(false);
 
         remainingTimeRef.current =
             AUTO_PLAY_DURATION;
 
         setActiveIndex(index);
     };
+
 
     // ---------------- Cleanup ----------------
 
@@ -123,80 +187,115 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
         };
     }, []);
 
+
     return (
-        <div className="portfolio-about-list">
+        <>
+            <div className="portfolio-about-list">
 
-            {items.map((item, index) => {
+                {items.map((item, index) => {
 
-                const isActive =
-                    activeIndex === index;
+                    const isActive =
+                        activeIndex === index;
 
-                return (
-                    <article
-                        key={item.title}
-                        className={`portfolio-about-item ${
-                            isActive ? "active" : ""
-                        }`}
-                        onClick={() =>
-                            handleItemClick(index)
-                        }
-                        onMouseEnter={
-                            handleMouseEnter
-                        }
-                        onMouseLeave={
-                            handleMouseLeave
-                        }
-                    >
+                    return (
+                        <article
+                            key={item.title}
+                            className={`portfolio-about-item ${
+                                isActive
+                                    ? "active"
+                                    : ""
+                            }`}
+                            onClick={() =>
+                                handleItemClick(index)
+                            }
+                            onMouseEnter={(event) =>
+                                handleMouseEnter(
+                                    event,
+                                    index
+                                )
+                            }
+                            onMouseMove={(event) =>
+                                handleMouseMove(
+                                    event,
+                                    index
+                                )
+                            }
+                            onMouseLeave={() =>
+                                handleMouseLeave(
+                                    index
+                                )
+                            }
+                        >
 
-                        {/* Icon + Progress */}
-                        <div className="portfolio-about-item-side">
+                            {/* Icon + Progress */}
+                            <div className="portfolio-about-item-side">
 
-                            <div className="portfolio-about-item-icon">
+                                <div className="portfolio-about-item-icon">
 
-                                <i
-                                    className={`fa-regular ${item.icon}`}
-                                ></i>
-
-                            </div>
-
-                            {item.progress && (
-                                <div className="portfolio-about-item-progress">
-
-                                    <span
-                                        className={
-                                            isActive
-                                                ? "active"
-                                                : ""
-                                        }
-                                    ></span>
+                                    <i
+                                        className={`fa-regular ${item.icon}`}
+                                    ></i>
 
                                 </div>
-                            )}
 
-                        </div>
+                                {item.progress && (
+                                    <div className="portfolio-about-item-progress">
 
-                        {/* Content */}
-                        <div className="portfolio-about-item-content">
+                                        <span
+                                            className={
+                                                isActive
+                                                    ? "active"
+                                                    : ""
+                                            }
+                                        ></span>
 
-                            <h3>
-                                {item.title}
-                            </h3>
-
-                            <div className="portfolio-about-item-description">
-
-                                <p>
-                                    {item.description}
-                                </p>
+                                    </div>
+                                )}
 
                             </div>
 
-                        </div>
 
-                    </article>
-                );
-            })}
+                            {/* Content */}
+                            <div className="portfolio-about-item-content">
 
-        </div>
+                                <h3>
+                                    {item.title}
+                                </h3>
+
+                                <div className="portfolio-about-item-description">
+
+                                    <p>
+                                        {
+                                            item.description
+                                        }
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+                    );
+                })}
+
+            </div>
+
+
+            {/* Pause Cursor */}
+            <div
+                className={`portfolio-about-pause-cursor ${
+                    showPauseCursor
+                        ? "show"
+                        : ""
+                }`}
+                style={{
+                    left: cursorPosition.x,
+                    top: cursorPosition.y,
+                }}
+            >
+                <i className="fa-regular fa-pause"></i>
+            </div>
+        </>
     );
 };
 

@@ -45,7 +45,12 @@
             .portfolio-about-item-content {
                 padding: 25px 30px;
 
-                background: rgba(255, 255, 255, 0.035);
+                background: rgba(
+                    255,
+                    255,
+                    255,
+                    0.035
+                );
 
                 border-radius: 15px;
             }
@@ -66,16 +71,19 @@
                 opacity: 1;
             }
 
-            .portfolio-about-item-progress span.active {
+            .portfolio-about-item-progress
+            span.active {
                 animation:
-                    about-progress-fill 3.5s linear forwards;
+                    about-progress-fill
+                    3.5s linear forwards;
             }
         }
 
+
         // ---------------- Pause On Hover ----------------
 
-        &:hover {
-
+        &.active:hover {
+            cursor: none;
             .portfolio-about-item-progress
             span.active {
                 animation-play-state: paused;
@@ -114,7 +122,13 @@
         align-items: center;
         justify-content: center;
 
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(
+            255,
+            255,
+            255,
+            0.15
+        );
+
         border-radius: 50%;
 
         background: #000;
@@ -144,7 +158,12 @@
 
         border-radius: 10px;
 
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(
+            255,
+            255,
+            255,
+            0.08
+        );
 
         overflow: hidden;
 
@@ -216,11 +235,81 @@
         p {
             margin: 16px 0 0;
 
-            color: rgba(255, 255, 255, 0.65);
+            color: rgba(
+                255,
+                255,
+                255,
+                0.65
+            );
 
             font-size: 18px;
             line-height: 1.9;
             font-weight: 400;
+        }
+    }
+
+
+    // ==================================================
+    // CUSTOM PAUSE CURSOR
+    // ==================================================
+
+    .portfolio-about-pause-cursor {
+        position: fixed;
+
+        z-index: 9999;
+
+        width: 46px;
+        height: 46px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid rgba(
+            255,
+            255,
+            255,
+            0.2
+        );
+
+        border-radius: 50%;
+
+        // background: rgba(
+        //     10,
+        //     10,
+        //     15,
+        //     0.9
+        // );
+         
+        backdrop-filter: blur(10px);
+
+        color: var(--secondary);
+
+        font-size: 16px;
+
+        pointer-events: none;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.7);
+
+        transition:
+            opacity 0.2s ease,
+            visibility 0.2s ease,
+            transform 0.2s ease;
+
+        backdrop-filter: blur(8px);
+
+        &.show {
+            opacity: 1;
+            visibility: visible;
+
+            transform:
+                translate(-50%, -50%)
+                scale(1);
         }
     }
 
@@ -274,6 +363,10 @@
 }
 
 
+// ======================================================
+// MOBILE
+// ======================================================
+
 @media screen and (max-width: 575px) {
 
     .portfolio-about {
@@ -319,6 +412,12 @@
                 font-size: 15px;
                 line-height: 1.8;
             }
+        }
+
+        // Don't show custom cursor on touch devices
+
+        .portfolio-about-pause-cursor {
+            display: none;
         }
     }
 }
