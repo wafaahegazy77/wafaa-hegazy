@@ -69,7 +69,8 @@
     "portfolio": {
         "intro": "أعمالي",
         "titleFirst": "نماذج من",
-        "titleHighlight": "أعمالي"
+        "titleHighlight": "أعمالي",
+        "backToHome": "العودة للرئيسية"
     }
 
 }

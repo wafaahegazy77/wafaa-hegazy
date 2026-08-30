@@ -69,7 +69,8 @@
     "portfolio": {
         "intro": "PORTFOLIO",
         "titleFirst": "A Showcase of",
-        "titleHighlight": "My Work"
+        "titleHighlight": "My Work",
+        "backToHome": "Back to Home"
     }
 
 }

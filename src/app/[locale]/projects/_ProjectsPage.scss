@@ -5,6 +5,7 @@
 
 
 
+
     // ---------------------------------------------
     // Pagination
     // ---------------------------------------------
@@ -84,7 +85,33 @@
     }
 }
 
+.portfolio-projects-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
 
+    margin-bottom: 35px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 14px;
+    text-decoration: none;
+    margin-inline-start: auto;
+    width: fit-content;
+    justify-content: end;
+    transition:
+        color 0.3s ease,
+        gap 0.3s ease;
+
+    i {
+        font-size: 14px;
+    }
+
+    &:hover {
+        color: var(--secondary);
+        gap: 14px;
+    }
+}
 
 // ==================================================
 // Mobile
