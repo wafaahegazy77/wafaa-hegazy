@@ -4,6 +4,8 @@ import { getHomeData } from "@/lib/api/home";
 import { Link } from "@/i18n/routing";
 
 import "./_Hero.scss";
+import Reveal from "@/components/animations/Reveal";
+import GSAPAnimations from "@/components/animations/gsap";
 
 const Hero = async () => {
     const locale = await getLocale();
@@ -11,79 +13,88 @@ const Hero = async () => {
     const data = await getHomeData(locale);
 
     return (
-        <section id="home" className="portfolio-hero">
+        <>
+            <GSAPAnimations />
+            <section id="home" className="portfolio-hero">
 
-            <div className="portfolio-hero-content">
+                <div className="portfolio-hero-content">
 
-                <div className="sec_head ">
+                    <div className="sec_head ">
 
-                    <span className="badge">
-                        {t("intro")}
-                    </span>
-
-                    <h1 className="portfolio-hero-title">
-                        <span>{data.hero.title.line1} </span>
-                        <span>{data.hero.title.line2} </span>
-                        <span className="txt_gradient">
-                            {data.hero.title.highlight}
-                        </span>
-                    </h1>
-                </div>
-
-
-
-
-                {/* Description */}
-                <div className="portfolio-hero-description col-lg-10">
-
-                    <p>
-                        {data.hero.description}
-                    </p>
-
-
-                </div>
-
-                {/* Actions */}
-                <div className="portfolio-hero-actions">
-
-                    <Link
-                        className="butn gradient_butn hvr-txt-trans px-5"
-                        href="#projects"
-                    >
-                        <div
-                            className="txt"
-                            data-text={t("exploreWork")}
-                        >
-                            <span>{t("exploreWork")}</span>
-                        </div>
-                    </Link>
-
-                    <a
-                        className="butn white_border_butn hvr-icon-slide-out-in px-5"
-                        href="/files/Wafaa_Hegazy_Resume.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <div className="txt" >
-                            <span>{t("downloadCv")}</span>
-                        </div>
-
-                        {/* Current icon */}
-                        <span className="hvr-icon hvr-icon-current">
-                            <i className="fa-regular fa-download"></i>
+                        <span className="badge letters-line">
+                            {t("intro")}
                         </span>
 
-                        {/* Next icon */}
-                        <span className="hvr-icon hvr-icon-next">
-                            <i className="fa-regular fa-arrow-right"></i>
-                        </span>
-                    </a>
+                        <Reveal  animation="fade-up" trigger="load">
+                            <h1 className="portfolio-hero-title ">
+                                <span className="">{data.hero.title.line1} </span>
+                                <span className="">{data.hero.title.line2} </span>
+                                <span className="txt_gradient">
+                                    {data.hero.title.highlight}
+                                </span>
+                            </h1>
+                        </Reveal>
+                    </div>
+
+
+
+
+                    {/* Description */}
+                    <div className="portfolio-hero-description col-lg-10">
+                        <Reveal  animation="fade-down" trigger="load">
+                            <p>
+                                {data.hero.description}
+                            </p>
+                        </Reveal>
+
+                    </div>
+
+                    {/* Actions */}
+                    <div className="portfolio-hero-actions">
+                        <Reveal  animation="zoom-in" trigger="load">
+
+                            <Link
+                                className="butn gradient_butn hvr-txt-trans px-5 "
+                                href="#projects"
+                            >
+                                <div
+                                    className="txt"
+                                    data-text={t("exploreWork")}
+                                >
+                                    <span>{t("exploreWork")}</span>
+                                </div>
+                            </Link>
+                        </Reveal>
+                        <Reveal  animation="zoom-in" trigger="load">
+
+                            <Link
+                                className="butn white_border_butn hvr-icon-slide-out-in px-5 "
+                                href="/files/Wafaa_Hegazy_Resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <div className="txt" >
+                                    <span>{t("downloadCv")}</span>
+                                </div>
+
+                                {/* Current icon */}
+                                <span className="hvr-icon hvr-icon-current">
+                                    <i className="fa-regular fa-download"></i>
+                                </span>
+
+                                {/* Next icon */}
+                                <span className="hvr-icon hvr-icon-next">
+                                    <i className="fa-regular fa-arrow-right"></i>
+                                </span>
+                            </Link>
+                        </Reveal>
+                    </div>
 
                 </div>
 
-            </div>
+            </section>
+        </>
 
-        </section>
     );
 };
 

@@ -49,7 +49,7 @@ export default async function RootLayout({
                     </Providers>
                 </NextIntlClientProvider>
                 <BootstrapClient />
-            </body>
+\            </body>
         </html>
     );
 }

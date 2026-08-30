@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ProjectCard from "@/components/projects/ProjectCard";
+import Reveal from "@/components/animations/Reveal";
 
 interface Project {
     title: string;
@@ -53,9 +54,12 @@ const ProjectsGrid = ({ projects }: ProjectsGridProps) => {
                             className="col-lg-4 col-md-6"
                             key={`${project.title}-${startIndex + index}`}
                         >
-                            <ProjectCard
-                                project={project}
-                            />
+                            <Reveal  animation="fade-up">
+                            
+                                <ProjectCard
+                                    project={project}
+                                />
+                            </Reveal>
                         </div>
                     ))}
 

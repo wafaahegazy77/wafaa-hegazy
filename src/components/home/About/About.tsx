@@ -5,6 +5,9 @@ import { getHomeData } from "@/lib/api/home";
 import AboutDetails from "./AboutDetails";
 
 import "./_About.scss";
+import Reveal from "@/components/animations/Reveal";
+import GSAPAnimations from "@/components/animations/gsap";
+
 
 const About = async () => {
     const locale = await getLocale();
@@ -33,35 +36,43 @@ const About = async () => {
     ];
 
     return (
-        <section
-            id="about"
-            className="portfolio-about"
-        >
+        <>
+            <GSAPAnimations />
+            <section
+                id="about"
+                className="portfolio-about"
+            >
 
-            <div className="portfolio-about-content">
+                <div className="portfolio-about-content">
 
-                {/* Section Heading */}
-                <div className="sec_head">
+                    {/* Section Heading */}
+                    <div className="sec_head">
 
-                    <span className="badge">
-                        {t("intro")}
-                    </span>
-
-                    <h2 className="portfolio-about-title mb-5 fsz-60 fw-400 mt-3">
-                        {t("titleFirst")}{" "}
-                        <span className="txt_gradient">
-                            {t("titleHighlight")}
+                        <span className="badge letters-line">
+                            {t("intro")}
                         </span>
-                    </h2>
+
+                        <Reveal  animation="fade-up">
+
+                            <h2 className="portfolio-about-title mb-5 fsz-60 fw-400 mt-3">
+                                {t("titleFirst")}{" "}
+                                <span className="txt_gradient">
+                                    {t("titleHighlight")}
+                                </span>
+                            </h2>
+                        </Reveal>
+
+                    </div>
+
+                    {/* About Items */}
+                    <Reveal  animation="fade-up">
+                        <AboutDetails items={aboutItems} />
+                    </Reveal>
 
                 </div>
 
-                {/* About Items */}
-                <AboutDetails items={aboutItems} />
-
-            </div>
-
-        </section>
+            </section>
+        </>
     );
 };
 

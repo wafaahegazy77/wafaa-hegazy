@@ -7,6 +7,8 @@ import ProjectsGrid from "./ProjectsGrid";
 import "./_ProjectsPage.scss";
 import Sidebar from "@/components/layout/Sidebar";
 import Footer from "@/components/layout/Footer";
+import Reveal from "@/components/animations/Reveal";
+import GSAPAnimations from "@/components/animations/gsap";
 
 const ProjectsPage = async () => {
     const locale = await getLocale();
@@ -26,16 +28,18 @@ const ProjectsPage = async () => {
                                 {/* Page Heading */}
                                 <div className="sec_head mb-5 pb-3">
 
-                                    <span className="badge">
+                                    <span className="badge letters-line">
                                         {t("intro")}
                                     </span>
-
-                                    <h1 className="portfolio-projects-page-title fsz-60 fw-400 mt-3">
-                                        {t("titleFirst")}{" "}
-                                        <span className="txt_gradient">
-                                            {t("titleHighlight")}
-                                        </span>
-                                    </h1>
+                                    
+                                    <Reveal  animation="fade-up">
+                                        <h1 className="portfolio-projects-page-title fsz-60 fw-400 mt-3">
+                                            {t("titleFirst")}{" "}
+                                            <span className="txt_gradient">
+                                                {t("titleHighlight")}
+                                            </span>
+                                        </h1>
+                                    </Reveal>
 
                                 </div>
 

@@ -23,6 +23,9 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
 
+    const [hasEnteredViewport, setHasEnteredViewport] =
+        useState(false);
+
     const [cursorPosition, setCursorPosition] = useState({
         x: 0,
         y: 0,
@@ -34,13 +37,57 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
     const timerRef =
         useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const startedAtRef = useRef<number>(Date.now());
+    const progressAnimationRef =
+        useRef<Animation | null>(null);
+
+    const startedAtRef =
+        useRef<number>(0);
 
     const remainingTimeRef =
         useRef<number>(AUTO_PLAY_DURATION);
 
+    const progressElementRef =
+        useRef<HTMLSpanElement | null>(null);
 
-    // ---------------- Clear Timer ----------------
+    const listRef =
+        useRef<HTMLDivElement | null>(null);
+
+
+    // =========================================================
+    // DETECT WHEN ABOUT ENTERS VIEWPORT
+    // =========================================================
+
+    useEffect(() => {
+        const element = listRef.current;
+
+        if (!element) {
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setHasEnteredViewport(true);
+
+                    observer.disconnect();
+                }
+            },
+            {
+                threshold: 0.2,
+            }
+        );
+
+        observer.observe(element);
+
+        return () => {
+            observer.disconnect();
+        };
+    }, []);
+
+
+    // =========================================================
+    // CLEAR TIMER
+    // =========================================================
 
     const clearAutoPlayTimer = () => {
         if (timerRef.current) {
@@ -50,7 +97,26 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
     };
 
 
-    // ---------------- Start Timer ----------------
+    // =========================================================
+    // STOP PROGRESS
+    // =========================================================
+
+    const stopProgressAnimation = () => {
+        if (progressAnimationRef.current) {
+            progressAnimationRef.current.cancel();
+            progressAnimationRef.current = null;
+        }
+
+        if (progressElementRef.current) {
+            progressElementRef.current.style.transform =
+                "scaleY(0)";
+        }
+    };
+
+
+    // =========================================================
+    // START TIMER
+    // =========================================================
 
     const startAutoPlayTimer = (duration: number) => {
         clearAutoPlayTimer();
@@ -65,161 +131,389 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
     };
 
 
-    // ---------------- Active Item Changed ----------------
+    // =========================================================
+    // START PROGRESS
+    // =========================================================
+
+    const startProgressAnimation = () => {
+
+        /*
+         * IMPORTANT:
+         *
+         * The timer must ALWAYS start,
+         * even when the current item has
+         * progress: false.
+         */
+        startAutoPlayTimer(
+            AUTO_PLAY_DURATION
+        );
+
+
+        /*
+         * Some items don't have a progress bar.
+         * That's completely fine.
+         */
+        const element =
+            progressElementRef.current;
+
+        if (!element) {
+            return;
+        }
+
+
+        /*
+         * Reset progress completely.
+         */
+        element.style.transform =
+            "scaleY(0)";
+
+
+        /*
+         * Create a fresh animation for
+         * every active item.
+         */
+        const animation =
+            element.animate(
+                [
+                    {
+                        transform: "scaleY(0)",
+                    },
+                    {
+                        transform: "scaleY(1)",
+                    },
+                ],
+                {
+                    duration:
+                        AUTO_PLAY_DURATION,
+
+                    easing: "linear",
+
+                    fill: "forwards",
+                }
+            );
+
+
+        progressAnimationRef.current =
+            animation;
+    };
+
+
+    // =========================================================
+    // ACTIVE ITEM CHANGED
+    // =========================================================
 
     useEffect(() => {
+
+        if (
+            !hasEnteredViewport ||
+            items.length === 0
+        ) {
+            return;
+        }
+
+
+        /*
+         * Stop everything belonging
+         * to the previous item.
+         */
+        clearAutoPlayTimer();
+
+        stopProgressAnimation();
+
+
+        /*
+         * Every item gets a fresh
+         * 3.5 second duration.
+         */
         remainingTimeRef.current =
             AUTO_PLAY_DURATION;
 
-        if (!isPaused) {
-            startAutoPlayTimer(
-                remainingTimeRef.current
-            );
-        }
+
+        /*
+         * Wait until React has rendered
+         * the new active item.
+         */
+        const frame =
+            requestAnimationFrame(() => {
+
+                startProgressAnimation();
+
+            });
+
 
         return () => {
+
+            cancelAnimationFrame(frame);
+
             clearAutoPlayTimer();
+
+            stopProgressAnimation();
+
         };
-    }, [activeIndex, items.length]);
+
+    }, [
+        activeIndex,
+        hasEnteredViewport,
+        items.length,
+    ]);
 
 
-    // ---------------- Pause ----------------
+    // =========================================================
+    // PAUSE
+    // =========================================================
 
     const handleMouseEnter = (
         event: React.MouseEvent<HTMLElement>,
         index: number
     ) => {
-        if (index !== activeIndex) {
+
+        if (
+            index !== activeIndex ||
+            !hasEnteredViewport
+        ) {
             return;
         }
 
+
         setIsPaused(true);
+
         setShowPauseCursor(true);
+
 
         setCursorPosition({
             x: event.clientX,
             y: event.clientY,
         });
 
-        if (timerRef.current) {
-            const elapsed =
-                Date.now() -
-                startedAtRef.current;
 
-            remainingTimeRef.current = Math.max(
-                remainingTimeRef.current -
+        /*
+         * Calculate exactly how much
+         * time has passed.
+         */
+        const elapsed =
+            Date.now() -
+            startedAtRef.current;
+
+
+        remainingTimeRef.current =
+            Math.max(
+                AUTO_PLAY_DURATION -
                     elapsed,
                 0
             );
+
+
+        /*
+         * Pause progress at its
+         * exact current position.
+         */
+        if (
+            progressAnimationRef.current
+        ) {
+
+            progressAnimationRef.current.pause();
+
         }
 
+
+        /*
+         * Pause timer.
+         */
         clearAutoPlayTimer();
+
     };
 
 
-    // ---------------- Mouse Move ----------------
+    // =========================================================
+    // MOUSE MOVE
+    // =========================================================
 
     const handleMouseMove = (
         event: React.MouseEvent<HTMLElement>,
         index: number
     ) => {
-        if (index !== activeIndex) {
+
+        if (
+            index !== activeIndex ||
+            !hasEnteredViewport
+        ) {
             return;
         }
+
 
         setCursorPosition({
             x: event.clientX,
             y: event.clientY,
         });
+
     };
 
 
-    // ---------------- Resume ----------------
+    // =========================================================
+    // RESUME
+    // =========================================================
 
     const handleMouseLeave = (
         index: number
     ) => {
-        if (index !== activeIndex) {
+
+        if (
+            index !== activeIndex ||
+            !hasEnteredViewport
+        ) {
             return;
         }
 
+
         setIsPaused(false);
+
         setShowPauseCursor(false);
 
-        if (remainingTimeRef.current <= 0) {
+
+        /*
+         * If the timer has already reached
+         * zero, move to the next item.
+         */
+        if (
+            remainingTimeRef.current <= 0
+        ) {
+
             setActiveIndex((current) => {
-                return (current + 1) % items.length;
+
+                return (
+                    (current + 1) %
+                    items.length
+                );
+
             });
 
             return;
         }
 
+
+        /*
+         * Resume progress.
+         *
+         * Items without a progress bar
+         * simply skip this part.
+         */
+        if (
+            progressAnimationRef.current
+        ) {
+
+            progressAnimationRef.current.play();
+
+        }
+
+
+        /*
+         * Resume timer from remaining time.
+         */
         startAutoPlayTimer(
             remainingTimeRef.current
         );
+
     };
 
 
-    // ---------------- Click ----------------
+    // =========================================================
+    // CLICK
+    // =========================================================
 
     const handleItemClick = (
         index: number
     ) => {
-        if (index === activeIndex) {
+
+        if (
+            index === activeIndex
+        ) {
             return;
         }
 
+
+        clearAutoPlayTimer();
+
+        stopProgressAnimation();
+
+
         setShowPauseCursor(false);
+
         setIsPaused(false);
+
 
         remainingTimeRef.current =
             AUTO_PLAY_DURATION;
 
+
         setActiveIndex(index);
+
     };
 
 
-    // ---------------- Cleanup ----------------
+    // =========================================================
+    // CLEANUP
+    // =========================================================
 
     useEffect(() => {
+
         return () => {
+
             clearAutoPlayTimer();
+
+            stopProgressAnimation();
+
         };
+
     }, []);
 
 
+    // =========================================================
+    // RENDER
+    // =========================================================
+
     return (
         <>
-            <div className="portfolio-about-list">
+            <div
+                ref={listRef}
+                className="portfolio-about-list"
+            >
 
                 {items.map((item, index) => {
 
                     const isActive =
                         activeIndex === index;
 
+
                     return (
                         <article
                             key={item.title}
+
                             className={`portfolio-about-item ${
                                 isActive
                                     ? "active"
                                     : ""
                             }`}
+
                             onClick={() =>
-                                handleItemClick(index)
+                                handleItemClick(
+                                    index
+                                )
                             }
+
                             onMouseEnter={(event) =>
                                 handleMouseEnter(
                                     event,
                                     index
                                 )
                             }
+
                             onMouseMove={(event) =>
                                 handleMouseMove(
                                     event,
                                     index
                                 )
                             }
+
                             onMouseLeave={() =>
                                 handleMouseLeave(
                                     index
@@ -228,6 +522,7 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
                         >
 
                             {/* Icon + Progress */}
+
                             <div className="portfolio-about-item-side">
 
                                 <div className="portfolio-about-item-icon">
@@ -238,10 +533,17 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
 
                                 </div>
 
+
                                 {item.progress && (
                                     <div className="portfolio-about-item-progress">
 
                                         <span
+                                            ref={
+                                                isActive
+                                                    ? progressElementRef
+                                                    : null
+                                            }
+
                                             className={
                                                 isActive
                                                     ? "active"
@@ -256,11 +558,13 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
 
 
                             {/* Content */}
+
                             <div className="portfolio-about-item-content">
 
                                 <h3>
                                     {item.title}
                                 </h3>
+
 
                                 <div className="portfolio-about-item-description">
 
@@ -276,24 +580,32 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
 
                         </article>
                     );
+
                 })}
 
             </div>
 
 
             {/* Pause Cursor */}
+
             <div
                 className={`portfolio-about-pause-cursor ${
                     showPauseCursor
                         ? "show"
                         : ""
                 }`}
+
                 style={{
-                    left: cursorPosition.x,
-                    top: cursorPosition.y,
+                    left:
+                        cursorPosition.x,
+
+                    top:
+                        cursorPosition.y,
                 }}
             >
+
                 <i className="fa-regular fa-pause"></i>
+
             </div>
         </>
     );
