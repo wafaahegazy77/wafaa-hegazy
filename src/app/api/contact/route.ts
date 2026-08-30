@@ -4,9 +4,32 @@ const resend = new Resend(
     process.env.RESEND_API_KEY
 );
 
+
+// =========================================================
+// HTML ESCAPE
+// =========================================================
+
+const escapeHtml = (value: string) => {
+    return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+};
+
+
+// =========================================================
+// POST
+// =========================================================
+
 export async function POST(request: Request) {
     try {
+
         const body = await request.json();
+
+
+        // ---------------- Fields ----------------
 
         const name =
             typeof body.name === "string"
@@ -28,7 +51,9 @@ export async function POST(request: Request) {
                 ? body.message.trim()
                 : "";
 
-        // Validate required fields
+
+        // ---------------- Validate required fields ----------------
+
         if (!name || !email || !subject || !message) {
             return Response.json(
                 {
@@ -41,7 +66,9 @@ export async function POST(request: Request) {
             );
         }
 
-        // Basic email validation
+
+        // ---------------- Basic email validation ----------------
+
         const emailRegex =
             /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -57,8 +84,27 @@ export async function POST(request: Request) {
             );
         }
 
+
+        // ---------------- Escape HTML ----------------
+
+        const safeName =
+            escapeHtml(name);
+
+        const safeEmail =
+            escapeHtml(email);
+
+        const safeSubject =
+            escapeHtml(subject);
+
+        const safeMessage =
+            escapeHtml(message);
+
+
+        // ---------------- Send Email ----------------
+
         const { data, error } =
             await resend.emails.send({
+
                 from:
                     "Wafaa Hegazy Portfolio <onboarding@resend.dev>",
 
@@ -77,15 +123,20 @@ export async function POST(request: Request) {
                     <html lang="en">
 
                     <head>
+
                         <meta charset="UTF-8" />
+
                         <meta
                             name="viewport"
                             content="width=device-width, initial-scale=1.0"
                         />
+
                         <title>
                             New Portfolio Contact
                         </title>
+
                     </head>
+
 
                     <body
                         style="
@@ -133,6 +184,7 @@ export async function POST(request: Request) {
                                     Portfolio Contact
                                 </div>
 
+
                                 <h1
                                     style="
                                         margin: 0;
@@ -145,6 +197,7 @@ export async function POST(request: Request) {
                                 </h1>
 
                             </div>
+
 
                             <!-- Content -->
 
@@ -174,16 +227,18 @@ export async function POST(request: Request) {
                                         Name
                                     </div>
 
+
                                     <div
                                         style="
                                             font-size: 16px;
                                             font-weight: 600;
                                         "
                                     >
-                                        ${name}
+                                        ${safeName}
                                     </div>
 
                                 </div>
+
 
                                 <!-- Email -->
 
@@ -205,18 +260,20 @@ export async function POST(request: Request) {
                                         Email
                                     </div>
 
+
                                     <a
-                                        href="mailto:${email}"
+                                        href="mailto:${safeEmail}"
                                         style="
                                             color: #111111;
                                             font-size: 16px;
                                             text-decoration: none;
                                         "
                                     >
-                                        ${email}
+                                        ${safeEmail}
                                     </a>
 
                                 </div>
+
 
                                 <!-- Subject -->
 
@@ -238,16 +295,18 @@ export async function POST(request: Request) {
                                         Subject
                                     </div>
 
+
                                     <div
                                         style="
                                             font-size: 16px;
                                             font-weight: 600;
                                         "
                                     >
-                                        ${subject}
+                                        ${safeSubject}
                                     </div>
 
                                 </div>
+
 
                                 <!-- Message -->
 
@@ -265,6 +324,7 @@ export async function POST(request: Request) {
                                         Message
                                     </div>
 
+
                                     <div
                                         style="
                                             padding: 20px;
@@ -276,12 +336,13 @@ export async function POST(request: Request) {
                                             white-space: pre-wrap;
                                         "
                                     >
-                                        ${message}
+                                        ${safeMessage}
                                     </div>
 
                                 </div>
 
                             </div>
+
 
                             <!-- Footer -->
 
@@ -307,7 +368,11 @@ export async function POST(request: Request) {
                 `,
             });
 
+
+        // ---------------- Resend Error ----------------
+
         if (error) {
+
             console.error(
                 "Resend error:",
                 error
@@ -325,6 +390,9 @@ export async function POST(request: Request) {
             );
         }
 
+
+        // ---------------- Success ----------------
+
         return Response.json(
             {
                 success: true,
@@ -338,6 +406,7 @@ export async function POST(request: Request) {
         );
 
     } catch (error) {
+
         console.error(
             "Contact API error:",
             error

@@ -597,23 +597,6 @@ input {
     }
 }
 
-@keyframes loaderRotate {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes loaderRotateReverse {
-    to {
-        transform: rotate(-360deg);
-    }
-}
-
-@keyframes loaderPulse {
-    50% {
-        opacity: .5;
-    }
-}
 
 @keyframes floating-y {
     0%{
@@ -789,9 +772,6 @@ input {
         margin-top: 50px !important;
     }
 
-    .loader-wrap .loader-wrap-heading .load-text {
-        font-size: 20px;
-    }
 
     .section-padding {
         padding: 60px 0;

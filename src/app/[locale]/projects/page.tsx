@@ -17,6 +17,7 @@ const ProjectsPage = async () => {
 
     return (
         <>
+            <GSAPAnimations/>
             <div className="container-fluid px-lg-5">
                 <div className="row">
                     <div className="col-lg-3">
