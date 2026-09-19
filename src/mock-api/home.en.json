@@ -121,6 +121,18 @@
             "url": "https://artevo-three.vercel.app/"
         },
         {
+            "title": "Beem",
+            "category": "React.js & Next.js",
+            "image": "/images/projects/beem.png",
+            "url": "https://bem-platform.vercel.app/ar/"
+        },
+        {
+            "title": "Health Holding",
+            "category": "React.js & Next.js",
+            "image": "/images/projects/health-holding.png",
+            "url": "https://health-holding.vercel.app/en/"
+        },
+        {
             "title": "Alnebras School",
             "category": "Wordpress",
             "image": "/images/projects/alnebras.png",
@@ -131,12 +143,6 @@
             "category": "React.js & Next.js",
             "image": "/images/projects/wonderlevel.png",
             "url": "https://wonderlevel.vercel.app/en/"
-        },
-        {
-            "title": "Beem",
-            "category": "React.js & Next.js",
-            "image": "/images/projects/beem.png",
-            "url": "https://beem-self.vercel.app/en/"
         },
         {
             "title": "No Wait",
