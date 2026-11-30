@@ -115,16 +115,16 @@
     },
     "projects": [
         {
-            "title": "Artevo",
-            "category": "Themeforest Design",
-            "image": "/images/projects/artevo.png",
-            "url": "https://artevo-three.vercel.app/"
+            "title": "Skybridge",
+            "category": "React.js & Next.js",
+            "image": "/images/projects/skybridge.png",
+            "url": "https://skybridge-iota.vercel.app/"
         },
         {
-            "title": "Beem",
-            "category": "React.js & Next.js",
-            "image": "/images/projects/beem.png",
-            "url": "https://beem1.inspire-sa.info/ar/"
+            "title": "Alwaad",
+            "category": "E-commerce",
+            "image": "/images/projects/alwa3d.png",
+            "url": "https://wafaa.alyomhost.org/alwa3d"
         },
         {
             "title": "Health Holding",
@@ -137,6 +137,12 @@
             "category": "Wordpress",
             "image": "/images/projects/alnebras.png",
             "url": "https://alnebras-school.com/"
+        },
+        {
+            "title": "Beem",
+            "category": "React.js & Next.js",
+            "image": "/images/projects/beem.png",
+            "url": "https://bem-xi.vercel.app/ar/"
         },
         {
             "title": "Wonder Level",
@@ -180,12 +186,6 @@
             "category": "Frontend Development",
             "image": "/images/projects/ahmed_saeed.png",
             "url": "https://wafaa.alyomhost.org/ahmed_saeed_2/"
-        },
-        {
-            "title": "The Chord",
-            "category": "Themeforest Design",
-            "image": "/images/projects/the_chord.png",
-            "url": "https://chord-blond.vercel.app/"
         },
         {
             "title": "E-commerce Practice",
@@ -295,12 +295,6 @@
             "category": "Frontend Development",
             "image": "/images/projects/roaya.PNG",
             "url": "https://wafaa.alyomhost.org/ro2ya_zc/"
-        },
-        {
-            "title": "Basics React Template",
-            "category": "React.js ",
-            "image": "/images/projects/react_1.PNG",
-            "url": "https://wafaahegazy77.github.io/portofolio_react/"
         },
         {
             "title": "Fahad Academy",
