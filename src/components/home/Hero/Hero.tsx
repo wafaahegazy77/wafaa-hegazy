@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { getHomeData } from "@/lib/api/home";
-import { Link } from "@/i18n/routing";
 
 import "./_Hero.scss";
 import Reveal from "@/components/animations/Reveal";
@@ -53,7 +52,8 @@ const Hero = async () => {
                     <div className="portfolio-hero-actions">
                         <Reveal  animation="zoom-in" trigger="load">
 
-                            <Link
+                            {/* Plain anchor: in-page hash links must not be locale-prefixed */}
+                            <a
                                 className="butn gradient_butn hvr-txt-trans px-5 "
                                 href="#projects"
                             >
@@ -63,11 +63,12 @@ const Hero = async () => {
                                 >
                                     <span>{t("exploreWork")}</span>
                                 </div>
-                            </Link>
+                            </a>
                         </Reveal>
                         <Reveal  animation="zoom-in" trigger="load">
 
-                            <Link
+                            {/* Plain anchor: static files in /public must not be locale-prefixed */}
+                            <a
                                 className="butn white_border_butn hvr-icon-slide-out-in px-5 "
                                 href="/files/Wafaa_Hegazy_Resume.pdf"
                                 target="_blank"
@@ -86,7 +87,7 @@ const Hero = async () => {
                                 <span className="hvr-icon hvr-icon-next">
                                     <i className="fa-regular fa-arrow-right"></i>
                                 </span>
-                            </Link>
+                            </a>
                         </Reveal>
                     </div>
 

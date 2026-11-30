@@ -3,7 +3,7 @@
         "role": "مطورة Front-End",
         "birthDate": "7 يوليو، 2000",
         "location": "المحلة الكبرى، مصر",
-        "email": "wafahegazy7720@gmail.com",
+        "email": "wafaahegazy7720@gmail.com",
         "phone": "+(20) 1111 903 007"
     },
     "navbar": {
@@ -66,11 +66,20 @@
         "success": "تم إرسال الرسالة بنجاح.",
         "error": "حدث خطأ. حاول مرة أخرى."
     },
+    "notFound": {
+        "title": "الصفحة غير موجودة",
+        "description": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+        "backToHome": "العودة للرئيسية",
+        "imageAlt": "رسم توضيحي لصفحة غير موجودة"
+    },
     "portfolio": {
         "intro": "أعمالي",
         "titleFirst": "نماذج من",
         "titleHighlight": "أعمالي",
-        "backToHome": "العودة للرئيسية"
+        "backToHome": "العودة للرئيسية",
+        "previousPage": "الصفحة السابقة",
+        "nextPage": "الصفحة التالية",
+        "pagination": "التنقل بين صفحات المشاريع"
     }
 
 }

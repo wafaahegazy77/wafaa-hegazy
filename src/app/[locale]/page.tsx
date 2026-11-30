@@ -1,23 +1,15 @@
-import { getLocale } from "next-intl/server";
-
 import Hero from "@/components/home/Hero/Hero";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import Sidebar from "@/components/layout/Sidebar";
 
-import homeEn from "@/mock-api/home.en.json";
-import homeAr from "@/mock-api/home.ar.json";
 import About from "@/components/home/About/About";
 import Experience from "@/components/home/Experience/Experience";
 import Skills from "@/components/home/Skills/Skills";
 import Projects from "@/components/home/Projects/Projects";
 import Contact from "@/components/home/Contact/Contact";
 
-export default async function Home() {
-    const locale = await getLocale();
-
-    const homeData = locale === "ar" ? homeAr : homeEn;
-
+export default function Home() {
     return (
         <>
             <Navbar />

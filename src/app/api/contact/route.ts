@@ -1,8 +1,21 @@
 import { Resend } from "resend";
 
-const resend = new Resend(
-    process.env.RESEND_API_KEY
-);
+// =========================================================
+// CONFIG
+// =========================================================
+
+// Recipient can be overridden per environment.
+const CONTACT_TO_EMAIL =
+    process.env.CONTACT_TO_EMAIL ||
+    "wafaahegazy7720@gmail.com";
+
+// Basic size limits to reject abusive payloads.
+const MAX_LENGTH = {
+    name: 100,
+    email: 200,
+    subject: 200,
+    message: 5000,
+};
 
 
 // =========================================================
@@ -52,6 +65,26 @@ export async function POST(request: Request) {
                 : "";
 
 
+        // ---------------- Honeypot (anti-spam) ----------------
+        // Real users never see this field. If it is filled,
+        // pretend success so bots get no signal.
+
+        if (
+            typeof body.website === "string" &&
+            body.website.trim() !== ""
+        ) {
+            return Response.json(
+                {
+                    success: true,
+                    message: "Message sent successfully.",
+                },
+                {
+                    status: 200,
+                }
+            );
+        }
+
+
         // ---------------- Validate required fields ----------------
 
         if (!name || !email || !subject || !message) {
@@ -59,6 +92,26 @@ export async function POST(request: Request) {
                 {
                     success: false,
                     message: "All fields are required.",
+                },
+                {
+                    status: 400,
+                }
+            );
+        }
+
+
+        // ---------------- Length limits ----------------
+
+        if (
+            name.length > MAX_LENGTH.name ||
+            email.length > MAX_LENGTH.email ||
+            subject.length > MAX_LENGTH.subject ||
+            message.length > MAX_LENGTH.message
+        ) {
+            return Response.json(
+                {
+                    success: false,
+                    message: "One or more fields are too long.",
                 },
                 {
                     status: 400,
@@ -100,22 +153,45 @@ export async function POST(request: Request) {
             escapeHtml(message);
 
 
+        // ---------------- Resend client ----------------
+        // Created per request so a missing key returns a clean
+        // error instead of crashing the build / module load.
+
+        const apiKey = process.env.RESEND_API_KEY;
+
+        if (!apiKey) {
+            console.error(
+                "Contact API error: RESEND_API_KEY is not set."
+            );
+
+            return Response.json(
+                {
+                    success: false,
+                    message: "Email service is not configured.",
+                },
+                {
+                    status: 500,
+                }
+            );
+        }
+
+        const resend = new Resend(apiKey);
+
+
         // ---------------- Send Email ----------------
 
-        const { data, error } =
+        const { error } =
             await resend.emails.send({
 
                 from:
                     "Wafaa Hegazy Portfolio <onboarding@resend.dev>",
 
-                to: [
-                    "wafaahegazy7720@gmail.com",
-                ],
+                to: [CONTACT_TO_EMAIL],
 
                 replyTo: email,
 
                 subject:
-                    `Portfolio Contact — ${subject}`,
+                    `Portfolio Contact — ${subject.replace(/[\r\n]+/g, " ")}`,
 
                 html: `
                     <!DOCTYPE html>
@@ -398,7 +474,6 @@ export async function POST(request: Request) {
                 success: true,
                 message:
                     "Message sent successfully.",
-                data,
             },
             {
                 status: 200,

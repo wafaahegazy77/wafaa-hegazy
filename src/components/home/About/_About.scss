@@ -72,9 +72,10 @@
         }
 
 
-        // ---------------- Pause On Hover ----------------
+        // ---------------- Paused (mouse over active item) ----------------
+        // Hide the native cursor only while the custom pause cursor shows
 
-        &.active:hover {
+        &.is-paused {
             cursor: none;
         }
     }
@@ -235,61 +236,61 @@
             font-weight: 400;
         }
     }
+}
 
 
-    // ==================================================
-    // CUSTOM PAUSE CURSOR
-    // ==================================================
+// ======================================================
+// CUSTOM PAUSE CURSOR
+// Rendered in a portal on <body>, so it lives outside
+// .portfolio-about and must be styled at the top level.
+// ======================================================
 
-    .portfolio-about-pause-cursor {
-        position: fixed;
+// Outer element: follows the mouse via inline translate3d (set in JS)
+.portfolio-about-pause-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
 
-        z-index: 9999;
+    pointer-events: none;
 
-        width: 46px;
-        height: 46px;
+    will-change: transform;
+}
 
-        display: flex;
-        align-items: center;
-        justify-content: center;
+// Inner element: the visible circle + show/hide animation
+.portfolio-about-pause-cursor-inner {
+    width: 46px;
+    height: 46px;
 
-        border: 1px solid rgba(
-            255,
-            255,
-            255,
-            0.2
-        );
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
 
-        backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
 
-        color: var(--secondary);
+    color: var(--secondary);
 
-        font-size: 16px;
+    font-size: 16px;
 
-        pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
 
-        opacity: 0;
-        visibility: hidden;
+    // Center the circle on the mouse point
+    transform: translate(-50%, -50%) scale(0.7);
 
-        transform:
-            translate(-50%, -50%)
-            scale(0.7);
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
 
-        transition:
-            opacity 0.2s ease,
-            visibility 0.2s ease,
-            transform 0.2s ease;
+    &.show {
+        opacity: 1;
+        visibility: visible;
 
-        &.show {
-            opacity: 1;
-            visibility: visible;
-
-            transform:
-                translate(-50%, -50%)
-                scale(1);
-        }
+        transform: translate(-50%, -50%) scale(1);
     }
 }
 

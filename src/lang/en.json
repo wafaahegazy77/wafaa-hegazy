@@ -3,7 +3,7 @@
         "role": "Front-End Developer",
         "birthDate": "July 7, 2000",
         "location": "El-Mahalla El-Kubra, Egypt",
-        "email": "wafahegazy7720@gmail.com",
+        "email": "wafaahegazy7720@gmail.com",
         "phone": "+(20) 1111 903 007"
     },
     "navbar": {
@@ -66,11 +66,20 @@
         "success": "Message sent successfully.",
         "error": "Something went wrong. Please try again."
     },
+    "notFound": {
+        "title": "Page not found",
+        "description": "The page you are looking for doesn't exist or has been moved.",
+        "backToHome": "Back to Home",
+        "imageAlt": "Page not found illustration"
+    },
     "portfolio": {
         "intro": "PORTFOLIO",
         "titleFirst": "A Showcase of",
         "titleHighlight": "My Work",
-        "backToHome": "Back to Home"
+        "backToHome": "Back to Home",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "pagination": "Projects pagination"
     }
 
 }

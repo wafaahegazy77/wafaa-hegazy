@@ -5,6 +5,7 @@ import {
     useRef,
     useState,
 } from "react";
+import { createPortal } from "react-dom";
 
 type AboutItem = {
     title: string;
@@ -21,36 +22,31 @@ const AUTO_PLAY_DURATION = 3500;
 
 const AboutDetails = ({ items }: AboutDetailsProps) => {
     const [activeIndex, setActiveIndex] = useState(0);
-    const [isPaused, setIsPaused] = useState(false);
 
     const [hasEnteredViewport, setHasEnteredViewport] =
         useState(false);
 
-    const [cursorPosition, setCursorPosition] = useState({
-        x: 0,
-        y: 0,
-    });
+    // Index of the item currently under the mouse (null = none)
+    const [hoveredIndex, setHoveredIndex] =
+        useState<number | null>(null);
 
-    const [showPauseCursor, setShowPauseCursor] =
-        useState(false);
-
-    const timerRef =
-        useRef<ReturnType<typeof setTimeout> | null>(null);
-
-    const progressAnimationRef =
-        useRef<Animation | null>(null);
-
-    const startedAtRef =
-        useRef<number>(0);
-
-    const remainingTimeRef =
-        useRef<number>(AUTO_PLAY_DURATION);
+    const listRef = useRef<HTMLDivElement | null>(null);
 
     const progressElementRef =
         useRef<HTMLSpanElement | null>(null);
 
-    const listRef =
-        useRef<HTMLDivElement | null>(null);
+    // The Web Animation is BOTH the progress bar and the timer.
+    // Pausing it pauses the countdown at its exact position.
+    const animationRef = useRef<Animation | null>(null);
+
+    // Outer cursor element, moved directly (no React re-render per mousemove)
+    const cursorRef = useRef<HTMLDivElement | null>(null);
+
+    // Paused only while the mouse is over the ACTIVE item
+    const isPaused =
+        hasEnteredViewport &&
+        hoveredIndex !== null &&
+        hoveredIndex === activeIndex;
 
 
     // =========================================================
@@ -60,411 +56,137 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
     useEffect(() => {
         const element = listRef.current;
 
-        if (!element) {
-            return;
-        }
+        if (!element) return;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setHasEnteredViewport(true);
-
                     observer.disconnect();
                 }
             },
-            {
-                threshold: 0.2,
-            }
+            { threshold: 0.2 }
         );
 
         observer.observe(element);
 
-        return () => {
-            observer.disconnect();
-        };
+        return () => observer.disconnect();
     }, []);
 
 
     // =========================================================
-    // CLEAR TIMER
-    // =========================================================
-
-    const clearAutoPlayTimer = () => {
-        if (timerRef.current) {
-            clearTimeout(timerRef.current);
-            timerRef.current = null;
-        }
-    };
-
-
-    // =========================================================
-    // STOP PROGRESS
-    // =========================================================
-
-    const stopProgressAnimation = () => {
-        if (progressAnimationRef.current) {
-            progressAnimationRef.current.cancel();
-            progressAnimationRef.current = null;
-        }
-
-        if (progressElementRef.current) {
-            progressElementRef.current.style.transform =
-                "scaleY(0)";
-        }
-    };
-
-
-    // =========================================================
-    // START TIMER
-    // =========================================================
-
-    const startAutoPlayTimer = (duration: number) => {
-        clearAutoPlayTimer();
-
-        startedAtRef.current = Date.now();
-
-        timerRef.current = setTimeout(() => {
-            setActiveIndex((current) => {
-                return (current + 1) % items.length;
-            });
-        }, duration);
-    };
-
-
-    // =========================================================
-    // START PROGRESS
-    // =========================================================
-
-    const startProgressAnimation = () => {
-
-        /*
-         * IMPORTANT:
-         *
-         * The timer must ALWAYS start,
-         * even when the current item has
-         * progress: false.
-         */
-        startAutoPlayTimer(
-            AUTO_PLAY_DURATION
-        );
-
-
-        /*
-         * Some items don't have a progress bar.
-         * That's completely fine.
-         */
-        const element =
-            progressElementRef.current;
-
-        if (!element) {
-            return;
-        }
-
-
-        /*
-         * Reset progress completely.
-         */
-        element.style.transform =
-            "scaleY(0)";
-
-
-        /*
-         * Create a fresh animation for
-         * every active item.
-         */
-        const animation =
-            element.animate(
-                [
-                    {
-                        transform: "scaleY(0)",
-                    },
-                    {
-                        transform: "scaleY(1)",
-                    },
-                ],
-                {
-                    duration:
-                        AUTO_PLAY_DURATION,
-
-                    easing: "linear",
-
-                    fill: "forwards",
-                }
-            );
-
-
-        progressAnimationRef.current =
-            animation;
-    };
-
-
-    // =========================================================
-    // ACTIVE ITEM CHANGED
+    // START TIMER + PROGRESS FOR THE ACTIVE ITEM
     // =========================================================
 
     useEffect(() => {
-
-        if (
-            !hasEnteredViewport ||
-            items.length === 0
-        ) {
-            return;
-        }
-
+        if (!hasEnteredViewport || items.length === 0) return;
 
         /*
-         * Stop everything belonging
-         * to the previous item.
+         * Items without a progress bar still need a timer,
+         * so we use an animation with a null target in that case.
          */
-        clearAutoPlayTimer();
-
-        stopProgressAnimation();
-
-
-        /*
-         * Every item gets a fresh
-         * 3.5 second duration.
-         */
-        remainingTimeRef.current =
-            AUTO_PLAY_DURATION;
-
-
-        /*
-         * Wait until React has rendered
-         * the new active item.
-         */
-        const frame =
-            requestAnimationFrame(() => {
-
-                startProgressAnimation();
-
-            });
-
-
-        return () => {
-
-            cancelAnimationFrame(frame);
-
-            clearAutoPlayTimer();
-
-            stopProgressAnimation();
-
-        };
-
-    }, [
-        activeIndex,
-        hasEnteredViewport,
-        items.length,
-    ]);
-
-
-    // =========================================================
-    // PAUSE
-    // =========================================================
-
-    const handleMouseEnter = (
-        event: React.MouseEvent<HTMLElement>,
-        index: number
-    ) => {
-
-        if (
-            index !== activeIndex ||
-            !hasEnteredViewport
-        ) {
-            return;
-        }
-
-
-        setIsPaused(true);
-
-        setShowPauseCursor(true);
-
-
-        setCursorPosition({
-            x: event.clientX,
-            y: event.clientY,
-        });
-
-
-        /*
-         * Calculate exactly how much
-         * time has passed.
-         */
-        const elapsed =
-            Date.now() -
-            startedAtRef.current;
-
-
-        remainingTimeRef.current =
-            Math.max(
-                AUTO_PLAY_DURATION -
-                    elapsed,
-                0
-            );
-
-
-        /*
-         * Pause progress at its
-         * exact current position.
-         */
-        if (
-            progressAnimationRef.current
-        ) {
-
-            progressAnimationRef.current.pause();
-
-        }
-
-
-        /*
-         * Pause timer.
-         */
-        clearAutoPlayTimer();
-
-    };
-
-
-    // =========================================================
-    // MOUSE MOVE
-    // =========================================================
-
-    const handleMouseMove = (
-        event: React.MouseEvent<HTMLElement>,
-        index: number
-    ) => {
-
-        if (
-            index !== activeIndex ||
-            !hasEnteredViewport
-        ) {
-            return;
-        }
-
-
-        setCursorPosition({
-            x: event.clientX,
-            y: event.clientY,
-        });
-
-    };
-
-
-    // =========================================================
-    // RESUME
-    // =========================================================
-
-    const handleMouseLeave = (
-        index: number
-    ) => {
-
-        if (
-            index !== activeIndex ||
-            !hasEnteredViewport
-        ) {
-            return;
-        }
-
-
-        setIsPaused(false);
-
-        setShowPauseCursor(false);
-
-
-        /*
-         * If the timer has already reached
-         * zero, move to the next item.
-         */
-        if (
-            remainingTimeRef.current <= 0
-        ) {
-
-            setActiveIndex((current) => {
-
-                return (
-                    (current + 1) %
-                    items.length
-                );
-
-            });
-
-            return;
-        }
-
-
-        /*
-         * Resume progress.
-         *
-         * Items without a progress bar
-         * simply skip this part.
-         */
-        if (
-            progressAnimationRef.current
-        ) {
-
-            progressAnimationRef.current.play();
-
-        }
-
-
-        /*
-         * Resume timer from remaining time.
-         */
-        startAutoPlayTimer(
-            remainingTimeRef.current
+        const effect = new KeyframeEffect(
+            progressElementRef.current,
+            [
+                { transform: "scaleY(0)" },
+                { transform: "scaleY(1)" },
+            ],
+            {
+                duration: AUTO_PLAY_DURATION,
+                easing: "linear",
+                fill: "forwards",
+            }
         );
 
+        const animation = new Animation(effect, document.timeline);
+
+        animation.onfinish = () => {
+            setActiveIndex((current) => (current + 1) % items.length);
+        };
+
+        animation.play();
+
+        animationRef.current = animation;
+
+        return () => {
+            animation.onfinish = null;
+            // cancel() also removes the fill, resetting the bar to scaleY(0)
+            animation.cancel();
+            animationRef.current = null;
+        };
+    }, [activeIndex, hasEnteredViewport, items.length]);
+
+
+    // =========================================================
+    // PAUSE / RESUME
+    // Declared after the effect above so it runs after the
+    // animation is (re)created on item change.
+    // =========================================================
+
+    useEffect(() => {
+        const animation = animationRef.current;
+
+        if (!animation) return;
+
+        if (isPaused) {
+            animation.pause();
+        } else if (animation.playState === "paused") {
+            animation.play();
+        }
+    }, [isPaused, activeIndex]);
+
+
+    // =========================================================
+    // CURSOR POSITION
+    // =========================================================
+
+    const moveCursor = (x: number, y: number) => {
+        if (!cursorRef.current) return;
+
+        cursorRef.current.style.transform =
+            `translate3d(${x}px, ${y}px, 0)`;
     };
 
 
     // =========================================================
-    // CLICK
+    // POINTER HANDLERS (mouse only — touch has no hover)
     // =========================================================
 
-    const handleItemClick = (
+    const handlePointerEnter = (
+        event: React.PointerEvent<HTMLElement>,
         index: number
     ) => {
+        if (event.pointerType !== "mouse") return;
 
-        if (
-            index === activeIndex
-        ) {
-            return;
-        }
+        moveCursor(event.clientX, event.clientY);
+        setHoveredIndex(index);
+    };
 
+    const handlePointerMove = (
+        event: React.PointerEvent<HTMLElement>
+    ) => {
+        if (event.pointerType !== "mouse") return;
 
-        clearAutoPlayTimer();
+        moveCursor(event.clientX, event.clientY);
+    };
 
-        stopProgressAnimation();
+    const handlePointerLeave = (
+        event: React.PointerEvent<HTMLElement>
+    ) => {
+        if (event.pointerType !== "mouse") return;
 
+        setHoveredIndex(null);
+    };
 
-        setShowPauseCursor(false);
-
-        setIsPaused(false);
-
-
-        remainingTimeRef.current =
-            AUTO_PLAY_DURATION;
-
+    /*
+     * Clicking a card makes it active. Since the mouse is already
+     * over it, it becomes paused immediately and the pause cursor shows.
+     */
+    const handleItemClick = (index: number) => {
+        if (index === activeIndex) return;
 
         setActiveIndex(index);
-
     };
-
-
-    // =========================================================
-    // CLEANUP
-    // =========================================================
-
-    useEffect(() => {
-
-        return () => {
-
-            clearAutoPlayTimer();
-
-            stopProgressAnimation();
-
-        };
-
-    }, []);
 
 
     // =========================================================
@@ -477,136 +199,79 @@ const AboutDetails = ({ items }: AboutDetailsProps) => {
                 ref={listRef}
                 className="portfolio-about-list"
             >
-
                 {items.map((item, index) => {
-
-                    const isActive =
-                        activeIndex === index;
-
+                    const isActive = activeIndex === index;
 
                     return (
                         <article
                             key={item.title}
-
                             className={`portfolio-about-item ${
-                                isActive
-                                    ? "active"
-                                    : ""
+                                isActive ? "active" : ""
+                            } ${
+                                isActive && isPaused ? "is-paused" : ""
                             }`}
-
-                            onClick={() =>
-                                handleItemClick(
-                                    index
-                                )
+                            onClick={() => handleItemClick(index)}
+                            onPointerEnter={(event) =>
+                                handlePointerEnter(event, index)
                             }
-
-                            onMouseEnter={(event) =>
-                                handleMouseEnter(
-                                    event,
-                                    index
-                                )
-                            }
-
-                            onMouseMove={(event) =>
-                                handleMouseMove(
-                                    event,
-                                    index
-                                )
-                            }
-
-                            onMouseLeave={() =>
-                                handleMouseLeave(
-                                    index
-                                )
-                            }
+                            onPointerMove={handlePointerMove}
+                            onPointerLeave={handlePointerLeave}
                         >
-
                             {/* Icon + Progress */}
-
                             <div className="portfolio-about-item-side">
-
                                 <div className="portfolio-about-item-icon">
-
-                                    <i
-                                        className={`fa-regular ${item.icon}`}
-                                    ></i>
-
+                                    <i className={`fa-regular ${item.icon}`}></i>
                                 </div>
-
 
                                 {item.progress && (
                                     <div className="portfolio-about-item-progress">
-
                                         <span
                                             ref={
                                                 isActive
                                                     ? progressElementRef
                                                     : null
                                             }
-
-                                            className={
-                                                isActive
-                                                    ? "active"
-                                                    : ""
-                                            }
+                                            className={isActive ? "active" : ""}
                                         ></span>
-
                                     </div>
                                 )}
-
                             </div>
-
 
                             {/* Content */}
-
                             <div className="portfolio-about-item-content">
-
-                                <h3>
-                                    {item.title}
-                                </h3>
-
+                                <h3>{item.title}</h3>
 
                                 <div className="portfolio-about-item-description">
-
-                                    <p>
-                                        {
-                                            item.description
-                                        }
-                                    </p>
-
+                                    <p>{item.description}</p>
                                 </div>
-
                             </div>
-
                         </article>
                     );
-
                 })}
-
             </div>
 
-
-            {/* Pause Cursor */}
-
-            <div
-                className={`portfolio-about-pause-cursor ${
-                    showPauseCursor
-                        ? "show"
-                        : ""
-                }`}
-
-                style={{
-                    left:
-                        cursorPosition.x,
-
-                    top:
-                        cursorPosition.y,
-                }}
-            >
-
-                <i className="fa-regular fa-pause"></i>
-
-            </div>
+            {/*
+             * Pause cursor is portaled to <body> so no transformed or
+             * overflow-hidden ancestor (e.g. <Reveal>) can offset or clip it.
+             * hasEnteredViewport is only true on the client, so document exists.
+             */}
+            {hasEnteredViewport &&
+                createPortal(
+                    <div
+                        ref={cursorRef}
+                        className="portfolio-about-pause-cursor"
+                        aria-hidden="true"
+                    >
+                        <div
+                            className={`portfolio-about-pause-cursor-inner ${
+                                isPaused ? "show" : ""
+                            }`}
+                        >
+                            <i className="fa-regular fa-pause"></i>
+                        </div>
+                    </div>,
+                    document.body
+                )}
         </>
     );
 };

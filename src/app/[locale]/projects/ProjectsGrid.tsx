@@ -6,6 +6,8 @@ import {
     useState,
 } from "react";
 
+import { useTranslations } from "next-intl";
+
 import ProjectCard from "@/components/projects/ProjectCard";
 import Reveal from "@/components/animations/Reveal";
 import { useLenis } from "@/components/LenisProvider";
@@ -32,6 +34,8 @@ const ProjectsGrid = ({
     const isFirstRender = useRef(true);
 
     const lenis = useLenis();
+
+    const t = useTranslations("portfolio");
 
     const totalPages = Math.ceil(
         projects.length / PROJECTS_PER_PAGE
@@ -151,7 +155,7 @@ const ProjectsGrid = ({
 
                 <nav
                     className="portfolio-projects-pagination"
-                    aria-label="Projects pagination"
+                    aria-label={t("pagination")}
                 >
 
                     <button
@@ -164,7 +168,7 @@ const ProjectsGrid = ({
                                 currentPage - 1
                             )
                         }
-                        aria-label="Previous page"
+                        aria-label={t("previousPage")}
                     >
                         <i className="fa-regular fa-arrow-left"></i>
                     </button>
@@ -188,6 +192,11 @@ const ProjectsGrid = ({
                                     page
                                         ? "active"
                                         : ""
+                                }
+                                aria-current={
+                                    currentPage === page
+                                        ? "page"
+                                        : undefined
                                 }
                                 onClick={() =>
                                     changePage(page)
@@ -217,7 +226,7 @@ const ProjectsGrid = ({
                                 currentPage + 1
                             )
                         }
-                        aria-label="Next page"
+                        aria-label={t("nextPage")}
                     >
                         <i className="fa-regular fa-arrow-right"></i>
                     </button>

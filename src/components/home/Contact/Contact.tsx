@@ -14,6 +14,8 @@ const Contact = () => {
         email: "",
         subject: "",
         message: "",
+        // Honeypot field: hidden from users, bots tend to fill it
+        website: "",
     });
 
     const [isSending, setIsSending] = useState(false);
@@ -74,6 +76,7 @@ const Contact = () => {
                 email: "",
                 subject: "",
                 message: "",
+                website: "",
             });
 
         } catch (error) {
@@ -122,6 +125,18 @@ const Contact = () => {
                             className="portfolio-contact-form"
                             onSubmit={handleSubmit}
                         >
+
+                            {/* Honeypot (anti-spam): visually hidden, skipped by keyboard and screen readers */}
+                            <input
+                                type="text"
+                                name="website"
+                                value={formData.website}
+                                onChange={handleChange}
+                                tabIndex={-1}
+                                autoComplete="off"
+                                aria-hidden="true"
+                                className="portfolio-contact-honeypot"
+                            />
 
                             <div className="row">
 
