@@ -121,6 +121,12 @@
             "url": "https://skybridge-iota.vercel.app/"
         },
         {
+            "title": "Tamimi",
+            "category": "React.js & Next.js",
+            "image": "/images/projects/tamimi.png",
+            "url": "https://tamimi-alpha.vercel.app/en/"
+        },
+        {
             "title": "Alwaad",
             "category": "E-commerce",
             "image": "/images/projects/alwa3d.png",
